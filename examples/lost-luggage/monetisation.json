@@ -1,0 +1,55 @@
+{
+ "meta": {
+  "game": "Lost Luggage", "version": 1, "date": "2026-12-15",
+  "status": "proposed; nothing tested",
+  "concept": "One to four players work an airport night shift. Suitcases and travellers pass a counter; something is slightly wrong with a few. Stamp Return or Quarantine. Knowledge of the tells is the progression, so there is no income to multiply.",
+  "audience": "9-14, mobile; mild scares, no jump-scare deaths", "policy_checked": "2026-12-15", "prices_checked": "2026-12-15", "launch_limit": 6
+ },
+ "entitlements": {
+  "uniforms": {"gives": "five staff uniforms", "lifetime": "permanent", "power": "none", "storage": "live"},
+  "stamp_dragon": {"gives": "dragon stamp with its own mark, sound and sparkle", "lifetime": "permanent", "power": "none", "storage": "saved"},
+  "desk_aquarium": {"gives": "aquarium counter look, visible to the crew", "lifetime": "permanent", "power": "none", "storage": "saved"},
+  "crew_second_chance": {"gives": "the whole crew restarts the failed hour; the result screen marks the shift as assisted", "lifetime": "consumable", "power": "convenience", "storage": "saved"},
+  "private_room": {"gives": "a private server", "lifetime": "subscription", "power": "none", "storage": "live"}
+ },
+ "products": [
+  {"key": "uniforms", "id": null, "kind": "pass", "repeat": "once",
+   "name": "Uniform Locker", "description": "Five uniforms: pilot, captain, baggage crew, café and night cleaner. Looks only.",
+   "buyer": "A regular who plays with friends and wants a role",
+   "price": {"robux": 149, "why": "Permanent set worn every shift and seen by the crew", "refs": ["99 Nights Decorator pass 199", "Dress To Impress outfit passes 129-799"]},
+   "grants": [{"entitlement": "uniforms"}], "placements": ["store", "staff-room locker"], "trigger": "tap",
+   "analytics": {"sku": "uniforms"}, "tests": ["no uniform hides a tell the crew must see"]},
+  {"key": "stamp_dragon", "id": null, "kind": "product", "repeat": "once",
+   "name": "Dragon Stamp", "description": "Your stamp leaves a dragon mark with a roar. Looks only.",
+   "buyer": "A player who likes the stamping itself, the action repeated most",
+   "price": {"robux": 49, "why": "Entry price on the most repeated action", "refs": ["Dress To Impress runway effects 29-129"]},
+   "grants": [{"entitlement": "stamp_dragon"}], "owned_rule": "Shows Equip once saved; a second receipt grants one Crew Second Chance",
+   "placements": ["store", "stamp rack"], "trigger": "tap", "analytics": {"sku": "stamp_dragon"}, "tests": ["mark never covers a tell"]},
+  {"key": "desk_aquarium", "id": null, "kind": "product", "repeat": "once",
+   "name": "Aquarium Counter", "description": "Turns your counter into a glowing fish tank. Looks only.",
+   "buyer": "A host who decorates the shift for the crew",
+   "price": {"robux": 99, "why": "Largest visible object in the room", "refs": ["Hideout themes 300"]},
+   "grants": [{"entitlement": "desk_aquarium"}], "owned_rule": "Shows Equip once saved; a second receipt grants one Crew Second Chance",
+   "placements": ["store", "counter sign"], "trigger": "tap", "analytics": {"sku": "desk_aquarium"}, "tests": ["lighting does not make tells easier or harder"]},
+  {"key": "crew_second_chance", "id": null, "kind": "product", "repeat": "repeatable",
+   "name": "Crew Second Chance", "description": "Your whole crew restarts the hour you just lost. Once per shift.",
+   "buyer": "A group one hour from finishing a long shift",
+   "price": {"robux": 39, "why": "Helps everyone in the crew; the first retry each shift is free",
+    "refs": ["Scary Shawarma Kiosk Second chance 39", "Animal Hospital Revive 45", "DOORS revives from 40"]},
+   "grants": [{"entitlement": "crew_second_chance", "qty": 1}], "placements": ["result screen, small button beside Try Again"], "trigger": "tap",
+   "gate": "free retry already used, not used yet this shift, server setting allows it",
+   "analytics": {"sku": "crew_second_chance"}, "tests": ["Try Again is the larger button", "unused chance is kept if the crew leaves", "assisted shifts stay off the leaderboard"]},
+  {"key": "private_server", "id": null, "kind": "private_server", "repeat": "monthly",
+   "name": "Private Airport", "description": "A private server for you and your friends.",
+   "buyer": "Friend groups", "price": {"robux": 0, "why": "Co-op groups bring players; charging would tax the main way the game spreads", "refs": ["Scary Shawarma Kiosk VIP server pass 699"]},
+   "grants": [{"entitlement": "private_room"}], "placements": ["Roblox game page"], "trigger": "tap", "analytics": {"sku": "private_server"}, "tests": ["progress saves the same as in public servers"]}
+ ],
+ "store": {"entry": "Staff-room locker and one HUD button, never during a shift",
+  "sections": [{"name": "Looks", "products": ["uniforms", "stamp_dragon", "desk_aquarium"]}, {"name": "Crew", "products": ["crew_second_chance", "private_server"]}]},
+ "shared_tests": ["same receipt delivered twice", "same receipt on two servers", "player leaves before the grant", "save fails during the grant", "prompt cancelled", "price shown equals the price in the Roblox prompt"],
+ "rejected": [
+  {"offer": "Scanner, highlight or hint that finds the odd suitcase", "why": "Spotting is the game. A paid answer removes the only thing the player does"},
+  {"offer": "2x points, faster shifts, passive income", "why": "No currency or ladder for them to act on; adding one to sell multipliers would replace the game"},
+  {"offer": "Unlock all shifts", "why": "Shifts teach the tells in order; skipping them makes the later ones unfair"}
+ ]
+}
