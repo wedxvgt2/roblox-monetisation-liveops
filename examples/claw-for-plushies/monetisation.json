@@ -1,0 +1,726 @@
+{
+ "meta": {
+  "game": "Claw For Plushies",
+  "version": 1,
+  "date": "2026-12-16",
+  "status": "proposed; simulated on an assumed economy; no player, price or product has been tested",
+  "audience": "9-14, mobile first; launch rating Minimal or Mild",
+  "economy_spec": "roblox-economy-design/examples/claw-for-plushies/spec.json",
+  "economy_patch_why": "Two changes asked of roblox-economy-design. Tokens are sold for Robux, so (1) plays become free in every machine and (2) the Lucky charm is earned by collecting (one level per 6 different plushies) instead of bought. Otherwise every play would be a paid random item and the charm a paid odds modifier. Simulated pacing stays within noise of spec v9. pay_* params are neutral hooks for paid benefits.",
+  "economy_patch": {
+   "params": {
+    "play_frac": 0,
+    "pay_income": 1,
+    "pay_offline": 1
+   },
+   "zones": [
+    {
+     "id": "candy_crane",
+     "attempt_cost": {
+      "tokens": 0
+     }
+    },
+    {
+     "id": "starlight_stacker",
+     "attempt_cost": {
+      "tokens": 0
+     }
+    },
+    {
+     "id": "jungle_jumble",
+     "attempt_cost": {
+      "tokens": 0
+     }
+    },
+    {
+     "id": "ocean_orb",
+     "attempt_cost": {
+      "tokens": 0
+     }
+    },
+    {
+     "id": "cosmic_carnival",
+     "attempt_cost": {
+      "tokens": 0
+     }
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "charm",
+     "cost": {},
+     "requires": "unique >= 6*(n+1)",
+     "effect": "luck 1+luck_step*level; a level arrives with every 6 different plushies, never for tokens"
+    }
+   ],
+   "stats": {
+    "income_mult": "(1 + P.unique_bonus*unique + P.variant_bonus*vunique) * (1 + P.set_bonus*sets) * P.pay_income",
+    "offline_mult": "P.offline_mult * P.pay_offline"
+   }
+  },
+  "policy_checked": "2026-12-16",
+  "prices_checked": "2026-12-16",
+  "launch_limit": 10
+ },
+ "entitlements": {
+  "double_tokens": {
+   "gives": "displayed plushies and prize payouts give twice the tokens while owned; the sale price of plushies does not change",
+   "lifetime": "permanent",
+   "power": "economy",
+   "storage": "live",
+   "param": "pay_income"
+  },
+  "night_shift": {
+   "gives": "shelves earn twice as much while the player is away, within the same two-hour limit everyone has",
+   "lifetime": "permanent",
+   "power": "economy",
+   "storage": "live",
+   "param": "pay_offline"
+  },
+  "token_minutes": {
+   "gives": "tokens equal to N minutes of the player's current shelf income, quoted as an exact amount before purchase",
+   "lifetime": "consumable",
+   "power": "economy",
+   "storage": "saved",
+   "currency": "tokens",
+   "show": "amount and share of the next machine; never minutes of play, because a 60-minute pack saves about 10 to 15 minutes of play in the simulation"
+  },
+  "rosette": {
+   "gives": "a first-prize rosette to pin on any displayed plushie",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "wrap_gingham": {
+   "gives": "red gingham wrap over whichever claw tier is equipped; only in the Starter Basket, which stays in the store",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "wrap_bubblegum": {
+   "gives": "pink bubblegum wrap over whichever claw tier is equipped; the tier's shape stays visible",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "wrap_octopus": {
+   "gives": "octopus wrap with moving arms, its own grab sound and bubbles, over whichever claw tier is equipped",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "shelf_candy": {
+   "gives": "candy-shop look for the player's whole shelf wall",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "backpack_buddy": {
+   "gives": "wear one plushie you have won on your back, and change it whenever you like",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "shelf_patchwork": {
+   "gives": "patchwork-quilt look for the player's whole shelf wall",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "token_party": {
+   "gives": "50 % more tokens for everyone in the server for 15 minutes",
+   "lifetime": "timed",
+   "power": "economy",
+   "storage": "saved",
+   "stacks": "extends the timer, never the strength; unused minutes are saved with the buyer"
+  }
+ },
+ "products": [
+  {
+   "key": "double_tokens",
+   "id": null,
+   "kind": "pass",
+   "repeat": "once",
+   "name": "2x Tokens",
+   "description": "Your displayed plushies and prize payouts earn double tokens, for as long as you own it.",
+   "buyer": "A player who has opened the second machine and wants the next one sooner",
+   "price": {
+    "robux": 149,
+    "why": "The one clear, permanent, always-felt purchase. Set at the recent-launch level, below the older giants, because launch content is about ten hours",
+    "refs": [
+     "Snipe For Animals x2 Money 149",
+     "Throw Food For Animals x2 Cash 99",
+     "Steal An Egg X2 MONEY 299",
+     "Steal a Brainrot 2x Money 299"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "double_tokens"
+    }
+   ],
+   "placements": [
+    "store",
+    "token counter plus button"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "double_tokens"
+   },
+   "tests": [
+    "income doubles on purchase without rejoin",
+    "free trial ends: income returns to normal and nothing is saved"
+   ],
+   "gate": "unlocked.candy_crane",
+   "economy": {
+    "sim": {
+     "pay_income": 2
+    },
+    "when": "unlocked.candy_crane",
+    "effect": "Machine 6 in about 60 % of the free time"
+   }
+  },
+  {
+   "key": "night_shift",
+   "id": null,
+   "kind": "pass",
+   "repeat": "once",
+   "name": "Night Shift",
+   "description": "Your shelves earn double tokens while you are away. The two-hour limit stays the same for everyone.",
+   "buyer": "A player with short sessions who likes coming back to a full token jar",
+   "price": {
+    "robux": 39,
+    "why": "Small permanent help at the entry price; matches what comparable games ask for the same thing",
+    "refs": [
+     "Snipe For Animals x2 Offline Earnings 39",
+     "Roll for Cars 2X OFFLINE MONEY 39",
+     "Throw Food For Animals 2x Offline Earnings 49"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "night_shift"
+    }
+   ],
+   "placements": [
+    "store",
+    "welcome-back panel, below the free tokens already collected"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "night_shift"
+   },
+   "tests": [
+    "refund while offline: the next payout uses the normal rate"
+   ],
+   "gate": "unlocked.candy_crane",
+   "economy": {
+    "sim": {
+     "pay_offline": 2
+    },
+    "when": "unlocked.candy_crane",
+    "effect": "Machine 6 a little sooner"
+   }
+  },
+  {
+   "key": "starter_basket",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Starter Basket",
+   "description": "A first-prize rosette to pin on any plushie and a gingham wrap for your claw. Looks only.",
+   "buyer": "A new player who already likes the game and wants one small, safe first purchase",
+   "price": {
+    "robux": 49,
+    "why": "Two lasting looks for the price of one wrap, at the recent starter level. Tokens were removed: simulated at this point even an hour of shelf income brought the next machine only two minutes closer",
+    "refs": [
+     "Snipe For Animals New Player Deal 49",
+     "Steal a Brainrot StarterPack 189"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "rosette"
+    },
+    {
+     "entitlement": "wrap_gingham"
+    }
+   ],
+   "placements": [
+    "store"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "starter_basket"
+   },
+   "tests": [
+    "never shown on the first load screen",
+    "two receipts on two servers"
+   ],
+   "gate": "unlocked.candy_crane",
+   "owned_rule": "Hidden once rosette is saved; a second receipt is credited as a Token Cup, never rejected"
+  },
+  {
+   "key": "tokens_15",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Token Cup",
+   "description": "A cup of tokens. The card shows the exact amount and how much of your next machine it covers.",
+   "buyer": "A player slightly short of a claw tier or machine",
+   "price": {
+    "robux": 25,
+    "why": "Small top-up, level with the smallest packs of comparable games",
+    "refs": [
+     "Snipe For Animals Money Pack 1 24",
+     "Throw Food For Animals Money Pack 1 24",
+     "Steal An Egg Cash Pack I 39"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "token_minutes",
+     "qty": 15
+    }
+   ],
+   "placements": [
+    "store",
+    "token counter plus button"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "tokens_15"
+   },
+   "tests": [
+    "granted amount is never below the amount shown"
+   ],
+   "gate": "unlocked.candy_crane",
+   "economy": {
+    "minutes": 15,
+    "when": "unlocked.candy_crane",
+    "moment": "unlocked.candy_crane and not unlocked.starlight_stacker and income*900 >= 0.25*P.unlock3",
+    "effect": "At the right moment, machine 3 a few minutes sooner"
+   }
+  },
+  {
+   "key": "tokens_60",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Token Jar",
+   "description": "A jar of tokens. The card shows the exact amount and how much of your next machine it covers.",
+   "buyer": "A player working towards a middle machine",
+   "price": {
+    "robux": 79,
+    "why": "Better rate than the Cup",
+    "refs": [
+     "Snipe For Animals Money Pack 2 59, Pack 3 79",
+     "Throw Food For Animals Money Pack 3 79",
+     "Roll for Cars 1 Hour Money 49"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "token_minutes",
+     "qty": 60
+    }
+   ],
+   "placements": [
+    "store",
+    "token counter plus button"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "tokens_60"
+   },
+   "tests": [
+    "granted amount is never below the amount shown"
+   ],
+   "gate": "unlocked.starlight_stacker",
+   "economy": {
+    "minutes": 60,
+    "when": "unlocked.starlight_stacker",
+    "moment": "unlocked.starlight_stacker and not unlocked.jungle_jumble and income*3600 >= 0.25*P.unlock4",
+    "effect": "At the right moment, machine 4 about ten minutes sooner"
+   }
+  },
+  {
+   "key": "tokens_120",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Token Trunk",
+   "description": "A trunk of tokens. The card shows the exact amount and how much of your next machine it covers.",
+   "buyer": "A player on the long road to the last two machines",
+   "price": {
+    "robux": 149,
+    "why": "Largest size at launch. A ten-hour size, which one comparable game sells, waits until there is content to spend it on",
+    "refs": [
+     "Snipe For Animals Money Pack 4 199",
+     "Throw Food For Animals Money Pack 4 199",
+     "Roll for Cars 10 Hours Money 249"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "token_minutes",
+     "qty": 120
+    }
+   ],
+   "placements": [
+    "store",
+    "token counter plus button"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "tokens_120"
+   },
+   "tests": [
+    "granted amount is never below the amount shown"
+   ],
+   "gate": "unlocked.jungle_jumble",
+   "economy": {
+    "minutes": 120,
+    "when": "unlocked.jungle_jumble",
+    "moment": "unlocked.jungle_jumble and not unlocked.ocean_orb and income*7200 >= 0.25*P.unlock5",
+    "effect": "At the right moment, machine 5 about half an hour sooner"
+   }
+  },
+  {
+   "key": "wrap_bubblegum",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Bubblegum Wrap",
+   "description": "A pink bubblegum look for your claw, whichever claw you use. Looks only.",
+   "buyer": "Anyone who wants a claw that is theirs: the claw is on screen in every play",
+   "price": {
+    "robux": 49,
+    "why": "First cosmetic; a texture over the existing seven claw models",
+    "refs": [
+     "Steal An Egg trails from 15, Purple Trail 39",
+     "Steal An Egg Flame Treadmill 29"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "wrap_bubblegum"
+    }
+   ],
+   "placements": [
+    "store",
+    "claw bench, beside the free wraps"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "wrap_bubblegum"
+   },
+   "tests": [
+    "claw tier still recognisable with the wrap on",
+    "visible to other players after rejoin"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+  },
+  {
+   "key": "wrap_octopus",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Octopus Claw Wrap",
+   "description": "Moving octopus arms, bubbles and a squishy grab sound for your claw. Looks only.",
+   "buyer": "An invested player who wants the showpiece",
+   "price": {
+    "robux": 199,
+    "why": "Own model, animation and sound; four times Bubblegum because the difference shows from across the arcade",
+    "refs": [
+     "Steal An Egg The Freeze Treadmill 149, Lucky Block Treadmill 225",
+     "Steal An Egg Secret Trail 265"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "wrap_octopus"
+    }
+   ],
+   "placements": [
+    "store",
+    "claw bench, beside the free wraps"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "wrap_octopus"
+   },
+   "tests": [
+    "grab time and catch area identical to the free claw"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+  },
+  {
+   "key": "shelf_candy",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Candy Shop Shelves",
+   "description": "Turns your whole shelf wall into a candy shop. Looks only.",
+   "buyer": "A collector who decorates and shows friends round",
+   "price": {
+    "robux": 99,
+    "why": "Covers the largest personal area but reuses the shelf geometry; far below the base skins of games with huge audiences",
+    "refs": [
+     "Throw Food For Animals Gingerbread Base Skin 399",
+     "Steal a Brainrot Snow Globe Base Pack 699"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "shelf_candy"
+    }
+   ],
+   "placements": [
+    "store",
+    "shelf theme sign"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "shelf_candy"
+   },
+   "tests": [
+    "preview before purchase",
+    "frame rate on a cheap phone with 18 plushies"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+  },
+  {
+   "key": "backpack_buddy",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Backpack Buddy",
+   "description": "Wear one plushie you have won on your back. Change it whenever you like. Looks only.",
+   "buyer": "A collector who wants to carry a favourite everywhere",
+   "price": {
+    "robux": 79,
+    "why": "Uses every plushie already in the game, so its value grows with the collection. No direct comparison found: priced between the two wraps",
+    "refs": [
+     "Steal An Egg Red Trail 89 (worn cosmetic)",
+     "Throw Food For Animals Jellyfish 40 to Hydra 12,000 (bought creatures, not the same thing)"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "backpack_buddy"
+    }
+   ],
+   "placements": [
+    "store",
+    "plushie index, on any owned plushie"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "backpack_buddy"
+   },
+   "tests": [
+    "only owned plushies can be worn",
+    "selling the last copy takes it off without an error"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+  },
+  {
+   "key": "shelf_patchwork",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Patchwork Shelves",
+   "description": "A cosy patchwork-quilt look for your whole shelf wall. Looks only. Comes back with every Giant Claw event.",
+   "buyer": "A decorator during the Giant Claw event",
+   "price": {
+    "robux": 99,
+    "why": "Same scope as Candy Shop Shelves, so the same price",
+    "refs": [
+     "Throw Food For Animals Gingerbread Base Skin 399"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "shelf_patchwork"
+    }
+   ],
+   "placements": [
+    "store",
+    "shelf theme sign"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "e1_giant_claw",
+    "until": "2027-04-11T15:00:00Z",
+    "reason": "Event look, sold again each time the event returns; owners keep it"
+   },
+   "analytics": {
+    "sku": "shelf_patchwork"
+   },
+   "tests": [
+    "still equippable after the event ends"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+  },
+  {
+   "key": "token_party",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Token Party",
+   "description": "Everyone in this server earns 50% more tokens for 15 minutes. Your name goes on the banner.",
+   "buyer": "A player who enjoys treating the room",
+   "price": {
+    "robux": 59,
+    "why": "A gift to the server. Sells tokens, not luck: comparable games sell server luck, which is a paid odds modifier",
+    "refs": [
+     "Throw Food For Animals Server Luck 2x 19, 4x 39, 8x 79, 16x 159",
+     "Steal a Brainrot 8x Server Luck 2,999"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "token_party"
+    }
+   ],
+   "placements": [
+    "store",
+    "party button on the arcade stage"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "u5_duo_machine"
+   },
+   "analytics": {
+    "sku": "token_party"
+   },
+   "tests": [
+    "a second purchase adds 15 minutes",
+    "server closes early: remaining minutes move to the buyer's next server"
+   ],
+   "gate": "three or more players in the server",
+   "economy": {
+    "sim": {
+     "pay_income": 1.5
+    },
+    "when": "unlocked.candy_crane",
+    "lasts": 15,
+    "effect": "Small; also helps every free player present"
+   }
+  }
+ ],
+ "store": {
+  "entry": "One HUD button; the claw bench, shelf sign and index open the same window at the right place",
+  "sections": [
+   {
+    "name": "Looks",
+    "products": [
+     "starter_basket",
+     "backpack_buddy",
+     "wrap_bubblegum",
+     "wrap_octopus",
+     "shelf_candy",
+     "shelf_patchwork"
+    ]
+   },
+   {
+    "name": "Boosts",
+    "products": [
+     "double_tokens",
+     "night_shift",
+     "token_party"
+    ]
+   },
+   {
+    "name": "Tokens",
+    "products": [
+     "tokens_15",
+     "tokens_60",
+     "tokens_120"
+    ]
+   }
+  ]
+ },
+ "shared_tests": [
+  "same receipt twice on one server",
+  "same receipt on two servers",
+  "save result unknown",
+  "acknowledgement lost, then replayed after a year and hundreds of newer purchases",
+  "archive page cannot be read",
+  "player leaves before the grant",
+  "prompt cancelled",
+  "product id 0 cannot be prompted",
+  "client asks for a product it may not see yet",
+  "receipt for a retired product",
+  "price shown equals the price in the Roblox prompt"
+ ],
+ "rejected": [
+  {
+   "offer": "Shelf Space +3 (pass, 99)",
+   "why": "Simulated: only 8 % faster, but all permanents together then reach 50 % of free time. It also sells a limit that the game lets everyone raise with tokens. Cut"
+  },
+  {
+   "offer": "Token pack of 3 hours or more",
+   "why": "Simulated once per hour of play with both-pass ownership: last machine in 36 % of the free time. Revisit when machine 8 exists"
+  },
+  {
+   "offer": "Luck boosts, super claws, server luck",
+   "why": "Comparable games earn from these, but they are paid odds modifiers: exact odds, restricted players, and they sell the surprise"
+  },
+  {
+   "offer": "Paid plays, spins or mystery capsules",
+   "why": "Paid random items. Plays are free, so tokens never buy a surprise"
+  },
+  {
+   "offer": "Auto-play claw, faster claw",
+   "why": "Auto-play removes the verb; faster claw sells the removal of a wait the designer chose"
+  },
+  {
+   "offer": "Claw tiers for Robux",
+   "why": "Equipment is the main token goal. Wraps sell the look of equipment and leave the ladder alone"
+  },
+  {
+   "offer": "Direct sale of plushies that count for the index or earn tokens",
+   "why": "Buys past the collection the game is about"
+  },
+  {
+   "offer": "VIP, season pass, subscription",
+   "why": "Nothing yet delivers new value every week or month. Revisit after three updates have shipped on time"
+  },
+  {
+   "offer": "Gift versions of passes",
+   "why": "Common in comparable games and reasonable later; needs recipient choice, ownership check and regional-price handling"
+  }
+ ]
+}

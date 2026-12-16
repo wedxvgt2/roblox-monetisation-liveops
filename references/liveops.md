@@ -44,9 +44,9 @@ Class follows from what must be built, and the checker compares the two:
 | Seasonal | any time-limited event |
 | Major | two or more new systems, or a system and a map |
 
-Do not attach development days without the team's own record. After each update, note planned against actual and use that.
+Do not attach development time without the team's own record. After each update, note planned against actual and use that.
 
-**Cheap to repeat, by design:** data-driven items and goals · one event shell (flag, window, balance, shop, conversion) re-themed each time · visible locked gates planned at launch so a new stage needs no map rework · naming rules so generated assets drop in. With AI-assisted production, models are rarely the bottleneck; review, phone performance, balance and testing are. Plan those first.
+**Cheap to repeat, by design:** data-driven items and goals · one event shell (flag, window, balance, shop, conversion) re-themed each time · visible locked gates planned at launch so a new stage needs no map rework · naming rules so generated assets drop in. With AI-assisted production, models are rarely the bottleneck; review, phone performance, balance and testing are. Plan those first ("Cadence and capacity" below).
 
 ## Launch and roadmap
 
@@ -62,7 +62,33 @@ Do not attach development days without the team's own record. After each update,
 
 These are horizons, not deadlines. Put a **trigger** on each update ("a tenth of weekly players own the last zone"), and reorder when data disagrees.
 
-**Cadence.** Choose the fastest rhythm you can hold for three months without dropping quality or fixes. Weekly is common among leading collection games with teams; two to four weeks is a normal start for a small one. Slow down when quality or players' catch-up suffers, speed up when the content is eaten faster and people ask. A missed promised date costs more than a slower promise.
+**Cadence.** Choose the fastest rhythm that players notice and that review and testing can hold for three months. Weekly is common among leading collection games; it is neither required nor proof of anything (`evidence.md`). Slow down when quality or players' catch-up suffers, speed up when the content is eaten faster and people ask. A missed promised date costs more than a slower promise.
+
+### Cadence and capacity
+
+Agents can make a set of models, code and icons in hours. They do not remove the person who decides whether it is good, the phone test, the balance run or the purchase test. So do not plan from what a small human team could build, and do not plan from generation speed either: plan from the slowest of these.
+
+| Step | Question | Source |
+|---|---|---|
+| 1. Demand | When do typical, efficient and paying players run out, and what do they repeat? | `offers`, then `MachineUnlocked`-style events |
+| 2. Value | Would a player notice this and be glad? If not, ship nothing | comments, playtests, use of the last update |
+| 3. Capacity | Hours a week to make, review and test, separately | record of real updates; guess only until two exist |
+| 4. Reuse | What already exists as data, shell or variant? | `systems.reuse` |
+| 5. Risk | Does it touch saves, purchases, trading or movement? Then a rehearsal and no other change that week | programming |
+
+Put step 3 in `meta.capacity` and `week` plus `work` on each update. `check` then shows which kind of hour runs out first, flags generated assets with no review or test time, and compares the next stage's week with `meta.horizon_day`.
+
+| Update | Usual need | Reasonable rhythm once measured |
+|---|---|---|
+| Fix, balance, quality of life | a report or a number | as needed; purchase and save bugs the same day |
+| Small content (items, goals, finishes) | players still use the last drop | weekly if review keeps up |
+| Progression stage | before typical players finish the last one | from simulation, often 2 to 4 weeks |
+| Event | core game stable | every 4 to 8 weeks, with quiet weeks between |
+| New mechanic | an event or prototype people repeated | few a year; prove it small first |
+
+**Build ahead.** Agent output makes a buffer cheap: have the first stage and the first goal set finished, reviewed and switched off before launch, then release by trigger. Two finished updates in hand beat a weekly promise. If the buffer empties, slow down; do not skip review.
+
+**Skip a week** when the last update is not yet used, the week-after numbers are not read, or the only idea is more of the same.
 
 **When content runs out,** the answer is more to do, different goals, or a good ending. Raising prices to stretch it makes every new player pay for finishers' boredom.
 
@@ -103,7 +129,7 @@ Put the change in `economy.patch` or `economy.sim` and run `offers`, which compa
 | One more currency | new balance per update | reuse one event balance, emptied each time |
 | Next stage far too long | new stage time from simulation, not from the last price × habit | price by intended hours |
 
-Price the next stage from simulated income, not from a habitual multiple of the last price: a guess that looks reasonable can easily take twice the intended time.
+Price the next stage from simulated income, not from a habitual multiple of the last price: in the Claw For Plushies example 1.8 times the last unlock gives four and a half more hours and three times gives eight.
 
 ## After each update
 

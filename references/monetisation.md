@@ -45,7 +45,7 @@ Gets: badge, area, small perks. Valued: status. Econ: depends on perks. Build M.
 ### Repeatable (developer product)
 
 **Currency pack**
-Gets: soft currency, best sized as minutes of the player's current income and shown as an exact amount. Fits: any priced ladder. Offer: where the player is slightly short. Econ: strong; check what share of the content one pack skips. Build S. Role: repeat purchase. Risk: if the currency buys random rolls, those become paid random items; the largest pack can swallow a small launch.
+Gets: soft currency, best sized from the player's current income and shown as an exact amount and a share of their next goal. Fits: any priced ladder. Offer: where the player is slightly short. Econ: strong; check what share of the content one pack skips. Build S. Role: repeat purchase. Risk: if the currency buys random rolls **or upgrades that raise luck**, those become paid random items; the largest pack can swallow a small launch; a pack that changes nothing the buyer can feel costs trust.
 
 **Second chance** (revive, restart the hour)
 Gets: another try. Fits: runs, horror, obbies. Offer: a small button on the result screen, beside a larger free retry. Econ: none, or ranking. Build S. Role: main repeatable in co-op. Risk: difficulty tuned to sell it. Keep one free retry, cap per run, mark or exclude ranked runs.
@@ -61,8 +61,14 @@ Roblox's own guidance reports these are unpopular. Prefer shortening the wait fo
 
 ### Cosmetic
 
-**Looks for the verb** (tool, hammer, stamp, net)
+**Looks for the verb** (tool, claw, stamp, net)
 Seen at every action, by everyone nearby. Fits: nearly every game. Offer: at a bench where free looks are also equipped. Econ none. Build S for colour, M with animation and sound. Role: entry and premium tiers of one idea. Risk: changed timing or clearer hitboxes make it paid power.
+
+**Equipment looks** (wrap, skin or effect over the free tool ladder)
+Gets: the tool they already earned, in their style. Fits: games where better tools are the main goal. Econ none. Build S as a texture over every tier, M as a model. Risk: hiding the tier others admire, so keep its shape readable. Selling the tiers themselves empties the ladder.
+
+**Wear or show the collection** (carry a favourite, pedestal, frame)
+Gets: what they collected, visible everywhere. Fits: any collection game; value grows with play. Econ none. Build M: every item must fit one attachment rule. Risk: big items blocking the view of others.
 
 **Space themes** (base, track, stall)
 Large and visible to visitors. Fits: plots and home bases. Build M. Risk: worthless if nobody visits: give people a reason to tour first. Performance on cheap phones.

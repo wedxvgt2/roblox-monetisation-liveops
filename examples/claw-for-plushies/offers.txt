@@ -1,0 +1,64 @@
+FREE PLAYER (typical, 12 seeds, 28 days; assumed behaviour; active play time)
+  machine2 6m (12/12)  machine3 25m (12/12)  machine4 72m (12/12)  machine5 3.7h (12/12)  machine6 9.8h (12/12)  full_index 9.8h (11/12)
+      collection finished 9.8h (11/12), longest wait for something meaningful 5.3h, end income x1.0
+
+PERMANENT PURCHASES: time to each milestone as a share of the free player's
+  double_tokens  [{"pay_income": 2}]
+      machine2 100%  machine3 80%  machine4 64%  machine5 62%  machine6 60%  full_index 60%*
+      saves 3.9h of play before full_index, collection finished 5.9h (9/12), longest wait for something meaningful 9.6h, end income x1.9
+  night_shift  [{"pay_offline": 2}]
+      machine2 100%  machine3 100%  machine4 96%  machine5 90%  machine6 91%  full_index 92%*
+      saves 49m of play before full_index, collection finished 9.0h (12/12), longest wait for something meaningful 4.7h, end income x1.0
+  ALL PERMANENT TOGETHER  [{"pay_income": 2}, {"pay_offline": 2}]
+      machine2 100%  machine3 80%  machine4 63%  machine5 54%  machine6 53%  full_index 54%*
+      saves 4.5h of play before full_index, collection finished 5.3h (9/12), longest wait for something meaningful 8.5h, end income x1.9
+
+REPEATABLE BOOSTS
+  token_party, one per hour of play
+      machine2 100%  machine3 90%  machine4 94%  machine5 89%  machine6 92%  full_index 92%*
+      saves 47m of play before full_index, collection finished 9.0h (12/12), longest wait for something meaningful 4.6h, end income x1.0
+  token_party, always on (upper bound)
+      machine2 100%  machine3 88%  machine4 74%  machine5 75%  machine6 75%  full_index 74%*
+      saves 2.5h of play before full_index, collection finished 7.3h (9/12), longest wait for something meaningful 11.8h, end income x1.6
+
+CURRENCY PACKS (minutes x passive income at that moment; games without passive income use the earning rate)
+  tokens_15 25 Robux, 15 min, bought once, at its useful moment
+      machine2 100%  machine3 96%  machine4 95%  machine5 98%  machine6 102%  full_index 103%*
+      saves 0m of play before full_index, collection finished 10.1h (11/12), longest wait for something meaningful 5.4h, end income x1.0
+      bought by 12/12 at 12m: pays 29% of the next zone, reached 3m sooner (median, same seeds)
+  tokens_15 25 Robux, 15 min, one per hour of play
+      machine2 100%  machine3 100%  machine4 92%  machine5 92%  machine6 96%  full_index 97%*
+      saves 20m of play before full_index, collection finished 9.5h (11/12), longest wait for something meaningful 5.1h, end income x1.0
+  tokens_60 79 Robux, 60 min, bought once, at its useful moment
+      machine2 100%  machine3 100%  machine4 96%  machine5 94%  machine6 103%  full_index 104%*
+      saves 0m of play before full_index, collection finished 10.2h (11/12), longest wait for something meaningful 5.6h, end income x1.0
+      bought by 12/12 at 30m: pays 31% of the next zone, reached 10m sooner (median, same seeds)
+  tokens_60 79 Robux, 60 min, one per hour of play
+      machine2 100%  machine3 100%  machine4 92%  machine5 81%  machine6 83%  full_index 84%*
+      saves 97m of play before full_index, collection finished 8.2h (10/12), longest wait for something meaningful 5.6h, end income x1.0
+  tokens_120 149 Robux, 120 min, bought once, at its useful moment
+      machine2 100%  machine3 100%  machine4 100%  machine5 82%  machine6 98%  full_index 99%*
+      saves 7m of play before full_index, collection finished 9.7h (10/12), longest wait for something meaningful 5.5h, end income x1.0
+      bought by 12/12 at 95m: pays 26% of the next zone, reached 35m sooner (median, same seeds)
+  tokens_120 149 Robux, 120 min, one per hour of play
+      machine2 100%  machine3 100%  machine4 100%  machine5 76%  machine6 72%  full_index 72%*
+      saves 2.8h of play before full_index, collection finished 7.0h (11/12), longest wait for something meaningful 9.9h, end income x1.2
+
+HEAVIEST BUYER
+  every permanent purchase and tokens_120 once per hour of play
+      machine2 100%  machine3 80%  machine4 63%  machine5 48%  machine6 40%  full_index 41%*
+      saves 5.8h of play before full_index, collection finished 4.0h (11/12), longest wait for something meaningful 5.7h, end income x1.9
+
+* not every seed got there within the horizon, so the share is only indicative: raise --days
+
+UPDATE u3_midnight_museum (typical / efficient, 35 days)
+  new  machine7            14.3h (12/12) /  14.3h (12/12)
+  new  index_42            14.4h (8/12) /  14.4h (8/12)
+
+UPDATE u4_guest_plushies (typical / efficient, 28 days)
+  was  first_epic         10m -> 8m
+  was  half_index         33m -> 26m
+
+OFFERS: 0 DEFECT, 2 CONCERN, 0 NEEDS DATA
+  [CONCERN] update u4_guest_plushies: moves first_epic from 10m to 8m: old content changes value for new players
+  [CONCERN] update u4_guest_plushies: moves half_index from 33m to 26m: old content changes value for new players

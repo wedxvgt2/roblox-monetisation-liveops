@@ -1,6 +1,6 @@
 # Platform facts
 
-Read from Roblox's creator documentation on **2026-12-15** (pages last updated 2026-12-14), base `https://create.roblox.com/docs/en-us/`. This is a working summary, not legal advice. Numbers used by the tools sit once in `FACTS` in `scripts/liveops.py`.
+Read from Roblox's creator documentation on **2026-12-15**, with receipts, data stores and paid random items read again on **2026-12-16** (pages last updated 2026-12-15), base `https://create.roblox.com/docs/en-us/`. This is a working summary, not legal advice. Numbers used by the tools sit once in `FACTS` in `scripts/liveops.py`.
 
 ## Recheck before every release
 
@@ -21,6 +21,10 @@ Creator share and DevEx rate · Kids and Select thresholds · paid random item r
 | **Subscription** (`.../subscriptions`) | From 49 Robux, or fixed local-currency prices. Up to 50 per game. Robux price can change once per 60 days with 30 days' notice. Benefits must be honoured for the whole period. Check status on the server. Not available to everyone. |
 | **Private server** (`.../private-servers`) | Free or monthly. Changing the price cancels active subscriptions. Roblox Plus members get paid ones free and the creator is paid by playtime. Some under-13 players may be unable to join. |
 | **In-game Shop** (`.../shop`) | Roblox's own shop can be opened with `MarketplaceService:OpenShop`; `RankProductsAsync` and `RecommendTopProductsAsync` order items. |
+
+**Receipts** (`reference/engine/classes/MarketplaceService`): developer products use `BindReceiptHandler` (newer, can be filtered per product, returns `ReceiptDecision`) or the single `ProcessReceipt` callback. Called after a purchase, when a purchase prompt appears, and when the buyer joins a server; no timer, no timeout. Unresolved purchases are neither removed nor refunded after escrow, and no expiry is documented. A "granted" answer can fail to be recorded; two servers can hold the same receipt; order is not fixed. With no handler at all, receipts are acknowledged automatically and lost. Roblox checks the handler of listed products and stops showing flagged ones outside the game.
+
+**Data stores** (`cloud-services/data-stores`): 4,194,304 characters per key; 4 MB written and 25 MB read per key per minute; game storage 500 MB plus 1 MB per lifetime user, compressed, latest versions only. A failed call may still have been written. One key is the unit of atomic change: keep together what must change together.
 
 Passes and products can no longer be sold across games (since 30 May 2026).
 
@@ -43,6 +47,7 @@ Covers anything random bought with Robux **or with a currency Robux can buy**, a
 
 - Show every outcome and its numeric odds before purchase, summing to 100 %, behind a button labelled in words ("Details"). Odds must update when boosts are active or outcomes are used up.
 - `PolicyService:GetPolicyInfoForPlayerAsync`: if `ArePaidRandomItemsRestricted`, give an earnable path, a disclosed fixed order, direct purchase at expected value, or hide it. If not `IsPaidItemTradingAllowed`, block trading of paid items.
+- That includes luck **upgrades** bought with sold currency: state the numeric effect and update the shown odds, or let luck be earned instead.
 - A random reward for an action that spends neither Robux nor currency does not carry these duties. **Free attempts are the simplest compliant design.**
 
 ## Presentation (`production/monetization`, `production/game-design/contextual-purchases`)

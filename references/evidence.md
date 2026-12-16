@@ -33,6 +33,28 @@ Observed **2026-12-15, about 12:50 UTC** with `scripts/storefront.py` (public en
 - **Huge catalogues belong to games with years or huge audiences** (V). Copying their length is not a strategy (I).
 - **Sold hints exist in anomaly games** (V). They sell the answer to the only question the game asks, so treat them as a warning, not a model (I).
 
+## How five collection games build a catalogue (V, 2026-12-16, 18:16 UTC)
+
+| Game, age | Passes | Products on sale | First products listed in its first week of selling | What the length is made of |
+|---|---|---|---|---|
+| Snipe For Animals, 32 days | 2: 2x range, 2x money, 149 each | 30 | 22 | about 14 different offers; 4 sizes of money, 3 of range, 4 of lucky shots, gifts of both passes, one season pass in 3 tiers |
+| Throw Food For Animals, 89 days | 2: 2x cash 99, 2x training 149 | 82 | 15 | throw power and money packs, eggs in 1/3/10, server luck 19-159, event currency, bought creatures up to 12,000 |
+| Steal An Egg, 144 days | 2: 2x money 299, 2x growth 467 | 138 | 70 | 11 speed steps, limited eggs in 1/3/10/50 per theme, treadmills 29-2,999, trails 15-1,999 |
+| Roll for Cars, 68 days | 8, from 39 | 56 | 18 | 2x to 7x permanent money as products at 9-99, containers, car sales, rebirth skips |
+| Steal a Brainrot, 19 months | 3 | about 140 | 10 | timer skips, spins, packs, gifts of nearly everything |
+
+First-week figures count products that still exist today by creation date; removed ones are invisible.
+
+**Why few passes and many products** (I):
+
+- A pass is bought once, so a game needs only as many as it has lasting benefits worth owning, and a second income pass devalues the first. Products can be bought again, sized, gifted, themed and withdrawn.
+- Most of the length is one idea in several sizes, or a theme that repeats each event. Counted as different offers, the first month is far smaller than the listing.
+- Two of the five sell permanent multipliers as products instead of passes, which allows steps. That needs saved ownership, and a ladder that quietly makes the last purchase obsolete.
+- A long list costs these games little because they have players for every corner of it. A new game has not earned that yet.
+- Much of the length here is luck, eggs and spins: paid random items, with odds and regional duties.
+
+None of this shows which of these products earn. A listing is an offer, not a result.
+
 ## Update rhythm (V: gaps between published events; updates without an event page are missed)
 
 | Median gap | Games |

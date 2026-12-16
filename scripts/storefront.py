@@ -92,6 +92,8 @@ def show(s, full):
               f" | updated {s['updated']} | https://www.roblox.com/games/{s['place']}")
     for e in s["errors"]:
         print(f"UNKNOWN ({e})")
+    if "place" not in s:  # an empty store of a game that was not found would read as "sells nothing"
+        return print("game not found or not readable: nothing can be said about what it sells")
     for kind in ("passes", "products"):
         rows = [r for r in s[kind] if r["on_sale"]]
         print(f"{kind}: {len(rows)} on sale, {len(s[kind]) - len(rows)} off sale"
@@ -105,6 +107,31 @@ def show(s, full):
         print(f"  {e['start']} to {e['end']}  {e['title']}  | " + e["text"][:160].replace("\n", " "))
 
 
+def selftest():
+    """Parsing, paging and failure handling against canned replies; no network."""
+    global get
+    real, pages = get, {"": {"gamePasses": [{"name": "B", "price": 99, "isForSale": True}], "nextPageToken": "2"},
+                        "2": {"gamePasses": [{"name": "A", "price": 9, "isForSale": False}]}}
+
+    def fake(url):
+        if "games?universeIds" in url:
+            return {"data": []} if url.endswith("=404") else {"data": [dict(name="G", rootPlaceId=1, creator={"name": "c"}, playing=5, visits=6, created="2026-01-01T", updated="2026-01-02T")]}
+        if "game-passes" in url:
+            return pages["2" if "pageToken=2" in url else ""]
+        if "developer-products" in url:
+            raise urllib.error.URLError("down")
+        return {"data": [{"title": "E", "eventTime": {"startUtc": "2026-01-01T00:00:00Z", "endUtc": "2026-01-02T00:00:00Z"}}]}
+    get = fake
+    try:
+        s = store(7)
+        assert [p["name"] for p in s["passes"]] == ["A", "B"] and [p["on_sale"] for p in s["passes"]] == [False, True]
+        assert s["products"] == [] and any("products" in e for e in s["errors"])  # a failure is reported, never read as "no products"
+        assert s["events"][0]["start"] == "2026-01-01T00:00" and "place" not in store(404)
+    finally:
+        get = real
+    print("selftest ok")
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -114,7 +141,10 @@ def main():
     ap.add_argument("--top-earning", type=int, metavar="N")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--full", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
+    if a.selftest:
+        return selftest()
     if a.top_earning:
         d = get(f"{API}/explore-api/v1/get-sort-content?sessionId=x&sortId=top-earning&device=computer&country=all")
         print((d.get("topicLayoutData") or {}).get("infoText", ""))

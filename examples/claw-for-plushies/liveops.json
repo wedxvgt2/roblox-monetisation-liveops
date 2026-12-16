@@ -1,0 +1,740 @@
+{
+ "meta": {
+  "game": "Claw For Plushies",
+  "version": 1,
+  "date": "2026-12-16",
+  "status": "hypothesis: order and timing follow triggers; weeks assume a public launch on 2027-02-13",
+  "monetisation_spec": "monetisation.json",
+  "content_horizon": {
+   "source": "liveops.py offers, assumed behaviour, 12 seeds",
+   "free_typical": "machine 6 after 9.8 h, day 14",
+   "pass_owners": "5.3 h, day 8",
+   "efficient": "10 h, day 5",
+   "thin_stretch": "machine 5 (3.6 h) to machine 6 (9.8 h): about 5 h with only tokens and small upgrades"
+  },
+  "horizon_day": 14,
+  "capacity": {
+   "source": "assumption: hours a week available with AI agents making and one person reviewing; replace with the record after two updates",
+   "per_week": {
+    "make": 24,
+    "review": 6,
+    "test": 8
+   }
+  }
+ },
+ "instrumentation": {
+  "onboarding": [
+   {
+    "name": "onboarding",
+    "when": "steps 1 joined, 2 first play, 3 first plushie on shelf, 4 first upgrade, 5 second machine",
+    "question": "Where do new players stop?"
+   }
+  ],
+  "funnel": [
+   {
+    "name": "store_purchase",
+    "when": "steps 1 store opened, 2 offer viewed, 3 prompt opened, 4 granted; one session id per store visit",
+    "fields": [
+     "sku",
+     "placement",
+     "stage"
+    ],
+    "question": "Is the problem finding, understanding or wanting the offer?"
+   }
+  ],
+  "economy": [
+   {
+    "name": "tokens",
+    "when": "every source and sink after it succeeds; shelf income batched per minute; packs as IAP",
+    "fields": [
+     "stage"
+    ],
+    "question": "Do balances inflate, and where does progress stall?"
+   },
+   {
+    "name": "buttons",
+    "when": "every Button earned, spent or converted",
+    "fields": [
+     "source"
+    ],
+    "question": "Can ordinary players finish the event?"
+   }
+  ],
+  "custom": [
+   {
+    "name": "MachineUnlocked",
+    "when": "a machine is bought; value = active minutes so far",
+    "fields": [
+     "machine",
+     "owns_double_tokens"
+    ],
+    "question": "Does real pacing match the simulation, and does the pass burn content faster than updates arrive?"
+   },
+   {
+    "name": "ChallengeDone",
+    "when": "a shelf challenge is completed",
+    "fields": [
+     "challenge"
+    ],
+    "question": "Do the goals fill the stretch after machine 5?"
+   },
+   {
+    "name": "GiantClawRound",
+    "when": "a round ends; value = this player's round number in the session",
+    "fields": [
+     "result",
+     "players"
+    ],
+    "question": "Is shared claw play repeated?"
+   },
+   {
+    "name": "EventReward",
+    "when": "an event look is bought; value = event minutes so far",
+    "fields": [
+     "reward",
+     "join_week"
+    ],
+    "question": "Is the core reward reachable for late joiners?"
+   },
+   {
+    "name": "DuoRound",
+    "when": "a duo catch ends",
+    "fields": [
+     "result",
+     "friend_or_stranger"
+    ],
+    "question": "Does the machine bring friends?"
+   }
+  ]
+ },
+ "updates": [
+  {
+   "id": "u1_first_fixes",
+   "name": "First Fixes",
+   "class": "maintenance",
+   "horizon": "first week",
+   "week": 1,
+   "work": {
+    "make": 4,
+    "review": 1.5,
+    "test": 4
+   },
+   "trigger": "Three days of onboarding steps and error logs",
+   "objective": "Remove the largest early drop, every purchase or save error, and the most-reported annoyance",
+   "hypothesis": "More new players open the second machine once the worst step is fixed",
+   "content": [
+    {
+     "id": "fixes",
+     "what": "top bugs, one clarity change in the first ten minutes, one quality-of-life request"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "all launch systems"
+    ],
+    "new": []
+   },
+   "assets": {},
+   "economy": {
+    "effect": "none, unless machine times differ from the simulation by more than 1.5x; then roblox-economy-design recalibrates first"
+   },
+   "rewards": [],
+   "products": [],
+   "why_return": "The game works better, and a short note says what players asked for",
+   "analytics": [
+    "onboarding",
+    "MachineUnlocked",
+    "store_purchase"
+   ],
+   "tests": [
+    "new-player run on a cheap phone",
+    "receipt cases from implementation.md"
+   ],
+   "rollback": {
+    "flag": "none: revert the version",
+    "keep": "all player data"
+   }
+  },
+  {
+   "id": "u2_shelf_challenges",
+   "name": "Shelf Challenges",
+   "class": "lightweight",
+   "horizon": "first week",
+   "week": 1,
+   "work": {
+    "make": 8,
+    "review": 2,
+    "test": 3
+   },
+   "trigger": "MachineUnlocked shows players entering the long stretch after machine 5; built before launch because the simulation already predicts it",
+   "objective": "Give the stretch between machines 5 and 6 short goals that use plushies players already own",
+   "hypothesis": "Ten challenges turn about five hours without a meaningful step into one finished goal roughly every half hour",
+   "content": [
+    {
+     "id": "challenges",
+     "what": "10 display goals, such as a full shelf of ocean plushies or three golden ones; each gives a ribbon"
+    },
+    {
+     "id": "ribbons",
+     "what": "10 ribbons for plushies, recolours of the launch rosette"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "index",
+     "shelves",
+     "goal tracker from launch milestones"
+    ],
+    "new": []
+   },
+   "assets": {
+    "models": 0,
+    "maps": 0,
+    "textures": 10,
+    "ui": 1,
+    "vfx": 0,
+    "audio": 0
+   },
+   "economy": {
+    "effect": "Ribbons only; no tokens, so pacing is unchanged and the currency plateau itself stays for the economy specialist"
+   },
+   "rewards": [
+    {
+     "id": "ribbons",
+     "kind": "cosmetic"
+    }
+   ],
+   "products": [],
+   "why_return": "Unfinished goals for things already collected, with no deadline",
+   "analytics": [
+    "ChallengeDone",
+    "MachineUnlocked"
+   ],
+   "tests": [
+    "plushies owned before the update count",
+    "selling a plushie does not remove an earned ribbon"
+   ],
+   "rollback": {
+    "flag": "challenges_enabled",
+    "keep": "earned ribbons"
+   }
+  },
+  {
+   "id": "u3_midnight_museum",
+   "name": "Midnight Museum",
+   "class": "standard",
+   "horizon": "first month",
+   "week": 2,
+   "work": {
+    "make": 16,
+    "review": 6,
+    "test": 5
+   },
+   "trigger": "The first 5 % of weekly players open machine 6. Finished and tested before launch, so it can come out early",
+   "objective": "Extend the ladder before the typical free player finishes it",
+   "hypothesis": "A seventh machine gives a typical finisher between four and five more hours (simulated)",
+   "content": [
+    {
+     "id": "machine7",
+     "what": "Midnight Museum machine, behind the sheet-covered machine visible since launch"
+    },
+    {
+     "id": "plushies",
+     "what": "6 plushies in all existing finishes"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "machines",
+     "index",
+     "finishes",
+     "pity"
+    ],
+    "new": []
+   },
+   "assets": {
+    "models": 7,
+    "maps": 0,
+    "textures": 1,
+    "ui": 0,
+    "vfx": 1,
+    "audio": 2
+   },
+   "economy": {
+    "effect": "One more stage; machines 1-6 unchanged",
+    "days": 35,
+    "patch": {
+     "params": {
+      "unlock7": 36000000000
+     },
+     "items": [
+      {
+       "id": "dusty_diplodocus",
+       "tier": "legendary",
+       "zone": "midnight_museum",
+       "income": "nice(P.inc0 * P.tier_k**4 * P.zone_k**6)",
+       "sell": "nice(P.inc0 * P.tier_k**4 * P.zone_k**6 * P.payback_s)"
+      },
+      {
+       "id": "professor_owlbert",
+       "tier": "legendary",
+       "zone": "midnight_museum",
+       "income": "nice(P.inc0 * P.tier_k**4 * P.zone_k**6)",
+       "sell": "nice(P.inc0 * P.tier_k**4 * P.zone_k**6 * P.payback_s)"
+      },
+      {
+       "id": "mummy_mouse",
+       "tier": "mythic",
+       "zone": "midnight_museum",
+       "income": "nice(P.inc0 * P.tier_k**5 * P.zone_k**6)",
+       "sell": "nice(P.inc0 * P.tier_k**5 * P.zone_k**6 * P.payback_s)"
+      },
+      {
+       "id": "knight_hedgehog",
+       "tier": "mythic",
+       "zone": "midnight_museum",
+       "income": "nice(P.inc0 * P.tier_k**5 * P.zone_k**6)",
+       "sell": "nice(P.inc0 * P.tier_k**5 * P.zone_k**6 * P.payback_s)"
+      },
+      {
+       "id": "lantern_lion",
+       "tier": "mythic",
+       "zone": "midnight_museum",
+       "income": "nice(P.inc0 * P.tier_k**5 * P.zone_k**6)",
+       "sell": "nice(P.inc0 * P.tier_k**5 * P.zone_k**6 * P.payback_s)"
+      },
+      {
+       "id": "golden_sphinx",
+       "tier": "cosmic",
+       "zone": "midnight_museum",
+       "income": "nice(P.inc0 * P.tier_k**6 * P.zone_k**6)",
+       "sell": "nice(P.inc0 * P.tier_k**6 * P.zone_k**6 * P.payback_s)"
+      }
+     ],
+     "zones": [
+      {
+       "id": "midnight_museum",
+       "name": "Midnight Museum",
+       "tier_weights": {
+        "legendary": 52,
+        "mythic": 36,
+        "cosmic": 12
+       },
+       "grip_mult": 0.45,
+       "requires": "unlocked.cosmic_carnival",
+       "unlock": {
+        "tokens": "P.unlock7"
+       }
+      }
+     ],
+     "milestones": {
+      "machine7": "unlocked.midnight_museum",
+      "index_42": "unique >= 42"
+     }
+    }
+   },
+   "rewards": [
+    {
+     "id": "museum_plushies",
+     "kind": "permanent content in normal play",
+     "power": true
+    }
+   ],
+   "products": [],
+   "why_return": "The covered machine they walked past is open",
+   "analytics": [
+    "MachineUnlocked",
+    "tokens"
+   ],
+   "tests": [
+    "econsim check on the patched economy",
+    "the 36-plushie badge stays earned when the index grows to 42"
+   ],
+   "rollback": {
+    "flag": "machine7_enabled",
+    "keep": "plushies won and tokens spent"
+   }
+  },
+  {
+   "id": "u4_guest_plushies",
+   "name": "Guest Plushies",
+   "class": "standard",
+   "horizon": "first month, repeatable",
+   "week": 3,
+   "work": {
+    "make": 4,
+    "review": 2,
+    "test": 2
+   },
+   "trigger": "At least a third of weekly players are still in machines 1-3, or finishers ask for more to collect",
+   "objective": "A small drop that new and finished players can both use on the same day",
+   "hypothesis": "Players who already left machines 1-3 go back for the new entries",
+   "content": [
+    {
+     "id": "guests",
+     "what": "3 plushies, one each in machines 1, 2 and 3"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "machines",
+     "index"
+    ],
+    "new": []
+   },
+   "assets": {
+    "models": 3,
+    "maps": 0,
+    "textures": 0,
+    "ui": 0,
+    "vfx": 0,
+    "audio": 0
+   },
+   "economy": {
+    "effect": "Old odds dilute inside one tier; simulated because three more index entries also speed up the Lucky charm",
+    "days": 28,
+    "patch": {
+     "items": [
+      {
+       "id": "biscuit_badger",
+       "tier": "uncommon",
+       "zone": "bubble_bin",
+       "income": "nice(P.inc0 * P.tier_k**1 * P.zone_k**0)",
+       "sell": "nice(P.inc0 * P.tier_k**1 * P.zone_k**0 * P.payback_s)"
+      },
+      {
+       "id": "fudge_ferret",
+       "tier": "rare",
+       "zone": "candy_crane",
+       "income": "nice(P.inc0 * P.tier_k**2 * P.zone_k**1)",
+       "sell": "nice(P.inc0 * P.tier_k**2 * P.zone_k**1 * P.payback_s)"
+      },
+      {
+       "id": "satellite_sheep",
+       "tier": "rare",
+       "zone": "starlight_stacker",
+       "income": "nice(P.inc0 * P.tier_k**2 * P.zone_k**2)",
+       "sell": "nice(P.inc0 * P.tier_k**2 * P.zone_k**2 * P.payback_s)"
+      }
+     ]
+    }
+   },
+   "rewards": [
+    {
+     "id": "guest_plushies",
+     "kind": "permanent content in normal play",
+     "power": true
+    }
+   ],
+   "products": [],
+   "why_return": "Something new in the machine a friend is playing right now",
+   "analytics": [
+    "MachineUnlocked",
+    "tokens"
+   ],
+   "tests": [
+    "a machine set finished before the update keeps its bonus"
+   ],
+   "rollback": {
+    "flag": "guests_1",
+    "keep": "plushies already won"
+   }
+  },
+  {
+   "id": "e1_giant_claw",
+   "name": "The Giant Claw",
+   "class": "seasonal",
+   "horizon": "first three months",
+   "week": 5,
+   "work": {
+    "make": 34,
+    "review": 12,
+    "test": 14
+   },
+   "trigger": "Update 3 is stable, no open purchase or save defect, and the event passed a full rehearsal on a private copy",
+   "objective": "Give everyone in a server something to do together with the claw, and learn whether shared claw play is fun enough to keep",
+   "hypothesis": "Players who finish one Giant Claw round stay for at least two more in the same session",
+   "content": [
+    {
+     "id": "meter",
+     "what": "Every catch in any machine adds stuffing to one server meter, so nobody leaves normal progress"
+    },
+    {
+     "id": "round",
+     "what": "A full meter (about every 8 minutes) lowers one giant claw. For 45 seconds everyone holds or lets go together to steady it and lift a huge capsule. Everybody present gets the same reward, win or lose, and a little more for a win"
+    },
+    {
+     "id": "button_shop",
+     "what": "Fixed-price shop for Buttons: patchwork ribbon, quilted claw wrap, giant-claw lamp for the shelf, patchwork finish for one plushie"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "store window",
+     "wraps",
+     "ribbons",
+     "shelf themes",
+     "server announcements"
+    ],
+    "new": [
+     "Giant Claw round with server meter and Buttons balance"
+    ]
+   },
+   "assets": {
+    "models": 4,
+    "maps": 0,
+    "textures": 3,
+    "ui": 2,
+    "vfx": 2,
+    "audio": 3
+   },
+   "economy": {
+    "effect": "Catches pay the normal tokens. Buttons buy looks only. Leftovers convert to at most 20 minutes of shelf income, less than one Token Jar"
+   },
+   "rewards": [
+    {
+     "id": "patchwork_ribbon",
+     "kind": "cosmetic",
+     "after": "same price in Buttons whenever the event returns"
+    },
+    {
+     "id": "quilted_wrap",
+     "kind": "cosmetic",
+     "after": "same price in Buttons whenever the event returns"
+    },
+    {
+     "id": "giant_claw_lamp",
+     "kind": "cosmetic",
+     "after": "same price in Buttons whenever the event returns"
+    },
+    {
+     "id": "patchwork_finish",
+     "kind": "cosmetic",
+     "after": "same price in Buttons whenever the event returns"
+    }
+   ],
+   "products": [
+    "shelf_patchwork"
+   ],
+   "why_return": "A shared round every few minutes, and a set of looks a few sessions are enough for",
+   "event": {
+    "start": "2027-03-20T15:00:00Z",
+    "end": "2027-04-04T15:00:00Z",
+    "why_window": "Fifteen days cover three weekends for players who only play then",
+    "core_minutes": 90,
+    "full_minutes": 190,
+    "budget": {
+     "days_played": 6,
+     "minutes_per_day": 45,
+     "share": 0.5
+    },
+    "eligibility": "Everyone from the first catch on; the round ignores claw tier",
+    "round": {
+     "seconds": 45,
+     "players": "1 to full server; the capsule is lighter with fewer players, so a solo player can win",
+     "afk": "reward needs at least three inputs in the round",
+     "restart": "a player who joins mid-round plays the rest and is paid in full"
+    },
+    "currency": {
+     "id": "buttons",
+     "sources": [
+      "successful catch: 1",
+      "Giant Claw round: 20, or 30 for a win"
+     ],
+     "sinks": [
+      "button shop: ribbon 120, wrap 300, lamp 300, finish 230"
+     ],
+     "sold": false,
+     "pace": "Planned for 5 Buttons a minute (3 to 4 catches a minute plus one round every 8 minutes), so ribbon and wrap take about 85 minutes and everything about 190. Check the rate in the rehearsal",
+     "at_end": "Buttons stop at the end time; the shop stays open 7 more days; then leftovers convert once to shelf income, 10 s each, capped at 20 minutes"
+    },
+    "late_join": "Ribbon and wrap take 90 minutes, so a player who arrives with four days left can still finish them",
+    "unclaimed": "Shop open 7 days after the end; the conversion runs at the next join, whenever that is",
+    "returns": "Yes, about twice a year at the same prices with one new look",
+    "after": "If rounds were replayed, the round returns as a permanent machine (Duo Machine); otherwise the giant claw stays as a statue",
+    "purchases_after": "Patchwork Shelves leaves the store on 11 April, stays owned and returns with the event; the card says so",
+    "runbook": [
+     "14 days before: content frozen, strings and odds-free reward list reviewed by a person",
+     "7 days: rehearsal on a private copy with a shortened clock: start, shutdown mid-round, end, conversion",
+     "2 days: flag on for 5 % of servers for one hour, watch server frame time and Buttons per minute",
+     "start: flag on; check MeterFilled and EventReward within 30 minutes",
+     "every second day: Buttons per minute against 5; adjust the meter, never prices already shown",
+     "end: earning stops by server clock, shop stays",
+     "7 days after: conversion on, product off sale, week-after numbers read"
+    ],
+    "stop_if": [
+     "server frame time drops under 50 for a tenth of servers",
+     "any Buttons or receipt error above 0.5 % of grants"
+    ]
+   },
+   "analytics": [
+    "buttons",
+    "GiantClawRound",
+    "EventReward",
+    "store_purchase"
+   ],
+   "tests": [
+    "join in the last hour",
+    "clock crosses the end during a round",
+    "server closes mid-round: catches already paid stay",
+    "conversion runs once after a year away",
+    "flag off mid-event keeps Buttons",
+    "solo server can fill the meter and win",
+    "idle player gets nothing"
+   ],
+   "rollback": {
+    "flag": "giant_claw_enabled",
+    "keep": "Buttons, owned looks and the Patchwork Shelves product"
+   }
+  },
+  {
+   "id": "u5_duo_machine",
+   "name": "Duo Machine",
+   "class": "major",
+   "horizon": "first three months",
+   "week": 9,
+   "work": {
+    "make": 48,
+    "review": 14,
+    "test": 24
+   },
+   "trigger": "GiantClawRound shows that half of first-time participants play three or more rounds. If not, this is not built",
+   "objective": "Keep the part of the event people repeated: two players steering one claw",
+   "hypothesis": "Days with a friend rise because the machine needs two people",
+   "content": [
+    {
+     "id": "duo",
+     "what": "A two-player machine: one steers left and right, one forward and back. Both win a copy"
+    },
+    {
+     "id": "emotes",
+     "what": "4 celebration emotes for both players"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "Giant Claw controls",
+     "machines",
+     "invite prompt"
+    ],
+    "new": [
+     "pair queue",
+     "server boost timer"
+    ]
+   },
+   "assets": {
+    "models": 3,
+    "maps": 1,
+    "textures": 0,
+    "ui": 2,
+    "vfx": 2,
+    "audio": 3
+   },
+   "economy": {
+    "effect": "A shared catch pays each player what a solo catch of the same length pays; Token Party is simulated in offers"
+   },
+   "rewards": [
+    {
+     "id": "duo_emotes",
+     "kind": "cosmetic"
+    }
+   ],
+   "products": [
+    "token_party"
+   ],
+   "why_return": "A reason to bring one friend",
+   "analytics": [
+    "DuoRound",
+    "MachineUnlocked",
+    "store_purchase"
+   ],
+   "tests": [
+    "partner leaves mid-grab",
+    "two accounts cannot earn faster than two solo players"
+   ],
+   "rollback": {
+    "flag": "duo_enabled",
+    "keep": "emotes and unused party minutes"
+   }
+  },
+  {
+   "id": "u6_small_drop",
+   "name": "Toy Box Drop",
+   "class": "lightweight",
+   "horizon": "longer term, repeatable",
+   "week": 11,
+   "work": {
+    "make": 6,
+    "review": 2,
+    "test": 3
+   },
+   "trigger": "A larger update needs more time, and ribbons from earlier drops are being worn",
+   "objective": "Fresh looks and goals between larger updates",
+   "hypothesis": "Players who finished earlier challenges come back for the new ones",
+   "content": [
+    {
+     "id": "ribbons",
+     "what": "4 ribbons, one chosen by player vote, from 4 new challenges"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "challenges"
+    ],
+    "new": []
+   },
+   "assets": {
+    "models": 0,
+    "maps": 0,
+    "textures": 4,
+    "ui": 0,
+    "vfx": 0,
+    "audio": 0
+   },
+   "economy": {
+    "effect": "none, cosmetic"
+   },
+   "rewards": [
+    {
+     "id": "drop_ribbons",
+     "kind": "cosmetic"
+    }
+   ],
+   "products": [],
+   "why_return": "A small new goal for an existing collection",
+   "analytics": [
+    "ChallengeDone"
+   ],
+   "tests": [
+    "ribbon readable on the darkest and lightest plushie"
+   ],
+   "rollback": {
+    "flag": "drop_1",
+    "keep": "earned ribbons"
+   }
+  }
+ ],
+ "experiments": [
+  {
+   "id": "x1_next_machine_hint",
+   "hypothesis": "Showing the next machine's silhouette and the tokens still needed raises the share of new players who open machine 2",
+   "config_key": "NextMachineHint",
+   "change": "hint off (control) against on",
+   "primary": "onboarding funnel completion to step 5",
+   "secondary": [
+    "D1 retention"
+   ],
+   "guardrails": [
+    "session time"
+   ],
+   "days": 14,
+   "base": 0.35,
+   "lift": 0.1,
+   "expected_players": 8000,
+   "confounders": [
+    "traffic mix changing with an ad campaign"
+   ],
+   "decide": "Ship if step 5 rises and D1 is not significantly down"
+  }
+ ]
+}
