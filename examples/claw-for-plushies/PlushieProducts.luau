@@ -4,7 +4,7 @@
 -- id = 0 means the product does not exist on Roblox yet: the server must refuse to prompt it.
 -- retired = true: never prompt it, but still grant its receipts. Old purchases can arrive years later.
 return {
-	specVersion = 1,
+	specVersion = 2,
 	products = {
 		double_tokens = {
 			id = 0,
@@ -37,17 +37,7 @@ return {
 			} },
 			sku = "starter_basket",
 			gate = "unlocked.candy_crane",
-		},
-		tokens_15 = {
-			id = 0,
-			kind = "product",
-			repeatRule = "repeatable",
-			grants = { {
-				entitlement = "token_minutes",
-				qty = 15,
-			} },
-			sku = "tokens_15",
-			gate = "unlocked.candy_crane",
+			ownedRule = "Hidden once rosette is saved; a second receipt is credited with 15 minutes of tokens, never rejected",
 		},
 		tokens_60 = {
 			id = 0,
@@ -59,6 +49,7 @@ return {
 			} },
 			sku = "tokens_60",
 			gate = "unlocked.starlight_stacker",
+			packMinutes = 60,
 		},
 		tokens_120 = {
 			id = 0,
@@ -70,6 +61,7 @@ return {
 			} },
 			sku = "tokens_120",
 			gate = "unlocked.jungle_jumble",
+			packMinutes = 120,
 		},
 		wrap_bubblegum = {
 			id = 0,
@@ -79,6 +71,7 @@ return {
 				entitlement = "wrap_bubblegum",
 			} },
 			sku = "wrap_bubblegum",
+			ownedRule = "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
 		},
 		wrap_octopus = {
 			id = 0,
@@ -88,6 +81,7 @@ return {
 				entitlement = "wrap_octopus",
 			} },
 			sku = "wrap_octopus",
+			ownedRule = "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
 		},
 		shelf_candy = {
 			id = 0,
@@ -97,6 +91,7 @@ return {
 				entitlement = "shelf_candy",
 			} },
 			sku = "shelf_candy",
+			ownedRule = "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
 		},
 		backpack_buddy = {
 			id = 0,
@@ -106,6 +101,7 @@ return {
 				entitlement = "backpack_buddy",
 			} },
 			sku = "backpack_buddy",
+			ownedRule = "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
 		},
 		shelf_patchwork = {
 			id = 0,
@@ -115,6 +111,9 @@ return {
 				entitlement = "shelf_patchwork",
 			} },
 			sku = "shelf_patchwork",
+			update = "e1_giant_claw",
+			untilUnix = 1807455600,
+			ownedRule = "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
 		},
 		token_party = {
 			id = 0,
@@ -125,6 +124,18 @@ return {
 			} },
 			sku = "token_party",
 			gate = "three or more players in the server",
+			update = "u5_duo_machine",
+			boostMinutes = 15,
+		},
+		drop_parachute = {
+			id = 0,
+			kind = "product",
+			repeatRule = "once",
+			grants = { {
+				entitlement = "drop_parachute",
+			} },
+			sku = "drop_parachute",
+			ownedRule = "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
 		},
 	},
 	entitlements = {
@@ -187,6 +198,11 @@ return {
 			power = "economy",
 			storage = "saved",
 			stacks = "extends the timer, never the strength; unused minutes are saved with the buyer",
+		},
+		drop_parachute = {
+			lifetime = "permanent",
+			power = "none",
+			storage = "saved",
 		},
 	},
 	events = {

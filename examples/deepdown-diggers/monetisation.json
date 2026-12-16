@@ -1,0 +1,562 @@
+{
+ "meta": {
+  "game": "Deepdown Diggers",
+  "version": 1,
+  "date": "2026-12-16",
+  "status": "proposed; simulated on an economy that has not been playtested",
+  "audience": "9-14, phone first",
+  "economy_spec": "roblox-economy-design/examples/deepdown-diggers/spec.json",
+  "economy_patch": {
+   "params": {
+    "pay_ore": 1
+   },
+   "stats": {
+    "sell_mult": "(1 + P.rb_bonus*rebirths) * P.pay_ore"
+   }
+  },
+  "economy_patch_why": "One neutral hook for paid ore value. Digging costs nothing and coins buy speed and room, never odds, so a coin product does not pay for a random outcome.",
+  "policy_checked": "2026-12-16",
+  "prices_checked": "2026-12-16",
+  "launch_limit": 10,
+  "review": "Fan: wanted the lift to do something, so it got a horn and seats for friends. Free friend: coin offers stood at every gate; now one small line under the missing amount and nothing else. Parent: 'Ore Cart' must say coins and the exact amount. Maintainer: cut a second cart size and a bigger backpack. Simulation: 2x ore value became 1.5x. First draft had a canary that sang near geodes; that is a paid detector, so it now sings only for new depths.",
+  "access_plan": "A quiet release for players of 16 and over, then Roblox's evaluation for younger accounts; prices and pacing are judged only once the intended ages play. The owner handles verification, rating and fee"
+ },
+ "entitlements": {
+  "rich_ore": {
+   "gives": "all ore sells for half as much again while owned; gems are unchanged",
+   "lifetime": "permanent",
+   "power": "economy",
+   "storage": "live",
+   "param": "pay_ore"
+  },
+  "lift_submarine": {
+   "gives": "the owner's elevator cage looks like a small submarine with portholes, bubbles and a horn; friends can ride in it; travel time is unchanged",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "canary": {
+   "gives": "a canary rides on the owner's helmet, hums while they dig, sings when they reach a new depth and hides during blasts; it never points to anything",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "glow_pick": {
+   "gives": "blocks the owner breaks leave glowing scratches on the tunnel wall for 60 seconds, visible to everyone; at most 40 marks per player",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "geode_music": {
+   "gives": "geodes the owner opens split with a music-box tune and coloured light; the same gems as always",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "ore_cart": {
+   "gives": "coins worth 20 % of the next layer permit, or of the next rebirth when every layer is open; the exact amount is shown before buying",
+   "lifetime": "consumable",
+   "power": "economy",
+   "storage": "saved",
+   "currency": "coins",
+   "show": "exact amount and the gate it helps with"
+  },
+  "pay_day": {
+   "gives": "everyone in the server sells ore for half as much again for 15 minutes",
+   "lifetime": "timed",
+   "power": "economy",
+   "storage": "saved",
+   "stacks": "a second one adds 15 minutes, never a higher bonus; at most 60 minutes waiting"
+  },
+  "private_server": {
+   "gives": "a private shaft for the owner and friends",
+   "lifetime": "subscription",
+   "power": "none",
+   "storage": "live"
+  }
+ },
+ "products": [
+  {
+   "key": "rich_ore",
+   "id": null,
+   "kind": "pass",
+   "repeat": "once",
+   "name": "Rich Ore",
+   "description": "Every ore you sell is worth half as much again, for as long as you own it. Gems stay the same.",
+   "buyer": "A regular heading for the core",
+   "fits": "Income comes only from digging, so this rewards playing, never idling",
+   "lasts": "Each new planet sells ore too; it adds nothing at the gates that need a stronger pickaxe",
+   "price": {
+    "robux": 149,
+    "why": "One lasting benefit on the number every gate asks for",
+    "refs": [
+     "Snipe For Animals x2 Money 149",
+     "Throw Food For Animals 2x Cash 99",
+     "Steal An Egg 2x Money 299"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "rich_ore"
+    }
+   ],
+   "placements": [
+    "store",
+    "ore scale, after layer 3"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "rich_ore"
+   },
+   "tests": [
+    "applies at once without rejoining",
+    "removed on refund without touching coins earned",
+    "shown value equals paid value"
+   ],
+   "gate": "unlocked.stone",
+   "economy": {
+    "sim": {
+     "pay_ore": 1.5
+    },
+    "when": "unlocked.stone",
+    "effect": "Core and first rebirth sooner; every layer still dug"
+   }
+  },
+  {
+   "key": "lift_submarine",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Submarine Lift",
+   "description": "Your elevator becomes a little submarine with a horn. Friends can ride along. Looks only.",
+   "buyer": "A player who wants to arrive in style and bring a friend",
+   "fits": "Every trip to the surface is a ride, about once a minute",
+   "lasts": "Same cage in every layer and on later planets",
+   "price": {
+    "robux": 179,
+    "why": "The showpiece: ridden after every full backpack, seen by everyone in the shaft",
+    "refs": [
+     "Throw Food For Animals Gingerbread Base Skin 399",
+     "Steal An Egg trails 15-1,999"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "lift_submarine"
+    }
+   ],
+   "placements": [
+    "store",
+    "elevator workshop, beside two free cages"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "lift_submarine"
+   },
+   "tests": [
+    "travel time identical",
+    "three riders on a phone",
+    "no one can be trapped or pushed"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with one Ore Cart",
+   "preview": "a ten-second ride at the surface"
+  },
+  {
+   "key": "canary",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Canary Pal",
+   "description": "A canary that rides on your helmet and sings when you reach a new depth. Looks only.",
+   "buyer": "Anyone who digs alone and would like company",
+   "fits": "Miners kept canaries; this one is proud of you",
+   "lasts": "Sings again for each new layer, planet and personal record",
+   "price": {
+    "robux": 79,
+    "why": "Always on screen, small, with a character",
+    "refs": [
+     "Steal An Egg Purple Trail 39",
+     "Steal An Egg Blue Trail 25"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "canary"
+    }
+   ],
+   "placements": [
+    "store",
+    "bird cage at the surface"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "canary"
+   },
+   "tests": [
+    "never reacts to hidden geodes or ore",
+    "sound can be turned off by others"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with one Ore Cart"
+  },
+  {
+   "key": "glow_pick",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Glow Scratches",
+   "description": "Blocks you break leave glowing scratches on the wall for a minute. Looks only.",
+   "buyer": "A player who likes to leave a mark",
+   "fits": "Tunnels are the only place in the game with walls you made",
+   "lasts": "Goes over every pickaxe",
+   "price": {
+    "robux": 99,
+    "why": "Seen by the owner on every hit and by anyone who follows",
+    "refs": [
+     "Steal An Egg trails 15-1,999",
+     "Dress To Impress runway effects 29-129"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "glow_pick"
+    }
+   ],
+   "placements": [
+    "store",
+    "pickaxe bench, beside a free chalk mark"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "glow_pick"
+   },
+   "tests": [
+    "40 marks per player at most",
+    "off on low graphics for others",
+    "ore stays easy to tell apart"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with one Ore Cart"
+  },
+  {
+   "key": "geode_music",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Music Box Geodes",
+   "description": "Your geodes open with a tune and coloured light. Same gems as always. Looks only.",
+   "buyer": "A newcomer who has just opened a second geode",
+   "fits": "Opening a geode is the moment everyone stops to watch",
+   "lasts": "Every planet has geodes",
+   "price": {
+    "robux": 49,
+    "why": "First small purchase; heard at the best second, about twice in a hundred blocks",
+    "refs": [
+     "Snipe For Animals New Player Deal 49",
+     "Dress To Impress runway effects 29-129"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "geode_music"
+    }
+   ],
+   "placements": [
+    "store",
+    "geode table"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "geode_music"
+   },
+   "tests": [
+    "gems unchanged",
+    "tune no longer than the free opening"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with one Ore Cart"
+  },
+  {
+   "key": "ore_cart",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Ore Cart",
+   "description": "A cart of coins. The card shows the exact amount and which gate it helps you open.",
+   "buyer": "A player a little short at a gate before bedtime",
+   "fits": "Sized from the gate in front of the player, because there is no income to measure",
+   "lasts": "Always a fifth of a gate, on every planet",
+   "price": {
+    "robux": 59,
+    "why": "One size: it grows with the goal, so larger sizes would only skip more",
+    "refs": [
+     "Snipe For Animals Money Pack 2 59",
+     "Throw Food For Animals Money Pack 2 59"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "ore_cart",
+     "qty": 1
+    }
+   ],
+   "placements": [
+    "store",
+    "at a layer gate, small, under the missing amount"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "ore_cart"
+   },
+   "tests": [
+    "amount never below the amount shown",
+    "gate price change between prompt and grant"
+   ],
+   "gate": "unlocked.stone",
+   "stacking": "Same amount for owners of Rich Ore: it is a share of the gate, not of income",
+   "economy": {
+    "goal_share": 0.2,
+    "floor": 100,
+    "when": "unlocked.stone",
+    "moment": "unlocked.iron",
+    "effect": "A gate a little sooner"
+   }
+  },
+  {
+   "key": "pay_day",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Pay Day",
+   "description": "Everyone in this server sells ore for half as much again for 15 minutes. Your name goes on the sign.",
+   "buyer": "Someone who enjoys being the reason everyone cheers",
+   "fits": "The whole shaft shares one surface market and one sign",
+   "lasts": "Follows what everyone digs",
+   "price": {
+    "robux": 69,
+    "why": "Helps up to a full server; used when friends are on",
+    "refs": [
+     "Throw Food For Animals server luck 19-159",
+     "Roll for Cars 1 Hour Money 49"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "pay_day",
+     "qty": 1
+    }
+   ],
+   "placements": [
+    "store",
+    "market sign, when three or more players are present"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "pay_day"
+   },
+   "tests": [
+    "minutes left survive a server closing",
+    "second one extends"
+   ],
+   "gate": "three or more players in the server",
+   "stacking": "Multiplies with Rich Ore for owners; the point is everyone else",
+   "economy": {
+    "sim": {
+     "pay_ore": 1.5
+    },
+    "lasts": 15,
+    "when": "unlocked.stone",
+    "effect": "Small for one player, welcome for all"
+   }
+  },
+  {
+   "key": "private_server",
+   "id": null,
+   "kind": "private_server",
+   "repeat": "monthly",
+   "name": "Private Shaft",
+   "description": "A private shaft for you and your friends.",
+   "buyer": "Friends who dig together",
+   "fits": "A quiet shaft is a nicer place to dig together",
+   "lasts": "Always useful",
+   "price": {
+    "robux": 0,
+    "why": "Friends are how this game spreads; the server goal scales down to one digger",
+    "refs": [
+     "Scary Shawarma Kiosk VIP server pass 699"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "private_server"
+    }
+   ],
+   "placements": [
+    "Roblox game page"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "private_server"
+   },
+   "tests": [
+    "server goals scale to one player"
+   ]
+  }
+ ],
+ "store": {
+  "entry": "One HUD button; each workshop at the surface opens the same window at the right card",
+  "sections": [
+   {
+    "name": "Looks",
+    "products": [
+     "canary",
+     "geode_music",
+     "glow_pick",
+     "lift_submarine"
+    ]
+   },
+   {
+    "name": "Digging",
+    "products": [
+     "rich_ore",
+     "ore_cart"
+    ]
+   },
+   {
+    "name": "For everyone",
+    "products": [
+     "pay_day",
+     "private_server",
+     "private_server"
+    ]
+   }
+  ],
+  "brief": {
+   "first_view": {
+    "newcomer": [
+     "canary",
+     "geode_music"
+    ],
+    "regular": [
+     "lift_submarine",
+     "rich_ore"
+    ],
+    "finisher": [
+     "lift_submarine",
+     "glow_pick",
+     "pay_day"
+    ]
+   },
+   "featured": "Submarine Lift, surfacing with the player's avatar in the porthole",
+   "pictures": {
+    "rich_ore": "one ore on the scale, the needle half as far again",
+    "ore_cart": "a cart filled to a fifth, with the gate behind it",
+    "canary": "the avatar's own helmet with the bird mid-song"
+   },
+   "owned_all": "Looks becomes the wardrobe; Digging shows Yours and Ore Cart"
+  }
+ },
+ "alternatives": [
+  {
+   "thesis": "Deeper, faster",
+   "offers": [
+    "2x and 3x coins",
+    "2x gems",
+    "instant sell",
+    "auto dig",
+    "four coin packs"
+   ],
+   "why_not": "Auto dig and instant sell remove the two things the player does. 2x ore value alone opened the core in 48 % of the free time and more than tripled the longest empty stretch, in a game whose last layers are already thin"
+  },
+  {
+   "thesis": "Expedition crew",
+   "offers": [
+    "crew flags",
+    "shared bigger drill",
+    "Pay Day",
+    "rescue rope"
+   ],
+   "why_not": "A rope needs danger, and the game has none. Pay Day survives; a shared drill becomes the event"
+  },
+  {
+   "thesis": "My expedition",
+   "offers": [
+    "lift",
+    "canary",
+    "scratches",
+    "geodes",
+    "one earning pass",
+    "one goal pack"
+   ],
+   "chosen": true,
+   "why": "Dresses the four things a digger sees all day and touches progress twice, both simulated"
+  }
+ ],
+ "rejected": [
+  {
+   "offer": "Rich Ore at 2x",
+   "repeat": "once",
+   "why": "Core in about half of the free time, and the longest empty stretch doubles",
+   "economy": {
+    "sim": {
+     "pay_ore": 2
+    },
+    "when": "unlocked.stone"
+   }
+  },
+  {
+   "offer": "Packs sized in minutes of income",
+   "why": "Nothing is earned while standing still. Minutes of passive income would be zero"
+  },
+  {
+   "offer": "2x Gems",
+   "why": "Gems gate the pickaxe on purpose; doubling them moves two gates at once"
+  },
+  {
+   "offer": "Bigger Backpack",
+   "why": "The trip is part of the rhythm. Selling fewer trips says the trips are bad; then shorten them for all"
+  },
+  {
+   "offer": "Sell from anywhere",
+   "why": "Same, and it would empty the surface, where looks are seen"
+  },
+  {
+   "offer": "Geode radar, luck, dynamite that finds gems",
+   "why": "Finding is the surprise; paid odds bring odds duties"
+  },
+  {
+   "offer": "Keep everything on rebirth",
+   "why": "Removes what rebirth is"
+  },
+  {
+   "offer": "Second size of Ore Cart",
+   "why": "Two fifths of a gate at once is a skipped evening, not a little help"
+  }
+ ],
+ "shared_tests": [
+  "receipt replay, two servers, crash after save",
+  "rebirth never removes a purchase",
+  "restricted player sees every product: none is random"
+ ]
+}

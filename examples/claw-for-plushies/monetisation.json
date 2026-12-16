@@ -1,7 +1,7 @@
 {
  "meta": {
   "game": "Claw For Plushies",
-  "version": 1,
+  "version": 2,
   "date": "2026-12-16",
   "status": "proposed; simulated on an assumed economy; no player, price or product has been tested",
   "audience": "9-14, mobile first; launch rating Minimal or Mild",
@@ -60,7 +60,9 @@
   },
   "policy_checked": "2026-12-16",
   "prices_checked": "2026-12-16",
-  "launch_limit": 10
+  "launch_limit": 10,
+  "review": "Attacked as a fan, a free friend, a parent, a returning player and the maintainer. Cut the 25-Robux Token Cup (bought every five hours it changed nothing a player could feel). Replaced it with Parachute Drop, which dresses the moment the game exists for. Tried 2x Tokens at 1.5x: buyers still left plushies behind and waited longer at the end, so the cause is missing late content, not the size of the pass; 2x stays, and Midnight Museum is finished before launch so that it opens by need, not by date. Open doubt: whether free players enjoy Token Party more than they notice it.",
+  "access_plan": "A quiet release for players of 16 and over, then Roblox's evaluation for younger accounts; prices and pacing are judged only once the intended ages play. The owner handles verification, rating and fee"
  },
  "entitlements": {
   "double_tokens": {
@@ -133,6 +135,12 @@
    "power": "economy",
    "storage": "saved",
    "stacks": "extends the timer, never the strength; unused minutes are saved with the buyer"
+  },
+  "drop_parachute": {
+   "gives": "every plushie the owner wins floats down on a small parachute in that plushie's colours, with a squeak on landing; the time until the prize can be picked up is unchanged",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
   }
  },
  "products": [
@@ -181,7 +189,9 @@
     },
     "when": "unlocked.candy_crane",
     "effect": "Machine 6 in about 60 % of the free time"
-   }
+   },
+   "fits": "The one number every player waits for is shelf income",
+   "lasts": "Machines 7 and 8 cost hours of income too, so it keeps its worth; the museum must arrive sooner for owners"
   },
   {
    "key": "night_shift",
@@ -226,7 +236,9 @@
     },
     "when": "unlocked.candy_crane",
     "effect": "Machine 6 a little sooner"
-   }
+   },
+   "fits": "Shelves earn while you are away, which is why people open the game in the morning",
+   "lasts": "Grows with every stage; same two-hour limit"
   },
   {
    "key": "starter_basket",
@@ -267,52 +279,9 @@
     "two receipts on two servers"
    ],
    "gate": "unlocked.candy_crane",
-   "owned_rule": "Hidden once rosette is saved; a second receipt is credited as a Token Cup, never rejected"
-  },
-  {
-   "key": "tokens_15",
-   "id": null,
-   "kind": "product",
-   "repeat": "repeatable",
-   "name": "Token Cup",
-   "description": "A cup of tokens. The card shows the exact amount and how much of your next machine it covers.",
-   "buyer": "A player slightly short of a claw tier or machine",
-   "price": {
-    "robux": 25,
-    "why": "Small top-up, level with the smallest packs of comparable games",
-    "refs": [
-     "Snipe For Animals Money Pack 1 24",
-     "Throw Food For Animals Money Pack 1 24",
-     "Steal An Egg Cash Pack I 39"
-    ]
-   },
-   "grants": [
-    {
-     "entitlement": "token_minutes",
-     "qty": 15
-    }
-   ],
-   "placements": [
-    "store",
-    "token counter plus button"
-   ],
-   "trigger": "tap",
-   "available": {
-    "from": "launch"
-   },
-   "analytics": {
-    "sku": "tokens_15"
-   },
-   "tests": [
-    "granted amount is never below the amount shown"
-   ],
-   "gate": "unlocked.candy_crane",
-   "economy": {
-    "minutes": 15,
-    "when": "unlocked.candy_crane",
-    "moment": "unlocked.candy_crane and not unlocked.starlight_stacker and income*900 >= 0.25*P.unlock3",
-    "effect": "At the right moment, machine 3 a few minutes sooner"
-   }
+   "owned_rule": "Hidden once rosette is saved; a second receipt is credited with 15 minutes of tokens, never rejected",
+   "fits": "The rosette goes on a plushie you won, so it marks a favourite",
+   "lasts": "Both parts fit every later plushie and claw"
   },
   {
    "key": "tokens_60",
@@ -357,7 +326,10 @@
     "when": "unlocked.starlight_stacker",
     "moment": "unlocked.starlight_stacker and not unlocked.jungle_jumble and income*3600 >= 0.25*P.unlock4",
     "effect": "At the right moment, machine 4 about ten minutes sooner"
-   }
+   },
+   "fits": "Shown as a share of the covered machine you are standing in front of",
+   "lasts": "Follows income, so it still finishes a goal in the museum",
+   "stacking": "Amount follows current income, so owners of 2x Tokens receive twice as much"
   },
   {
    "key": "tokens_120",
@@ -402,7 +374,10 @@
     "when": "unlocked.jungle_jumble",
     "moment": "unlocked.jungle_jumble and not unlocked.ocean_orb and income*7200 >= 0.25*P.unlock5",
     "effect": "At the right moment, machine 5 about half an hour sooner"
-   }
+   },
+   "fits": "Same, for the two long roads",
+   "lasts": "Follows income",
+   "stacking": "Amount follows current income, so owners of 2x Tokens receive twice as much"
   },
   {
    "key": "wrap_bubblegum",
@@ -440,7 +415,9 @@
     "claw tier still recognisable with the wrap on",
     "visible to other players after rejoin"
    ],
-   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
+   "fits": "The claw is on screen in every play; the wrap goes over any tier you earn",
+   "lasts": "Fits every later claw"
   },
   {
    "key": "wrap_octopus",
@@ -477,7 +454,9 @@
    "tests": [
     "grab time and catch area identical to the free claw"
    ],
-   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
+   "fits": "The claw grabs, and an octopus is a better grabber",
+   "lasts": "Fits every later claw"
   },
   {
    "key": "shelf_candy",
@@ -515,7 +494,9 @@
     "preview before purchase",
     "frame rate on a cheap phone with 18 plushies"
    ],
-   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
+   "fits": "The shelf wall is the player's home, and visitors walk past it",
+   "lasts": "New shelves take the same look"
   },
   {
    "key": "backpack_buddy",
@@ -553,7 +534,9 @@
     "only owned plushies can be worn",
     "selling the last copy takes it off without an error"
    ],
-   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
+   "fits": "Carries a plushie *you* won, so nobody else's looks the same",
+   "lasts": "Worth more with every new plushie"
   },
   {
    "key": "shelf_patchwork",
@@ -591,7 +574,9 @@
    "tests": [
     "still equippable after the event ends"
    ],
-   "owned_rule": "Shows Equip once saved; a second receipt is credited as a Token Cup"
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
+   "fits": "The quilt is sewn from the fabrics of the Giant Claw's capsule",
+   "lasts": "As the candy look"
   },
   {
    "key": "token_party",
@@ -637,7 +622,51 @@
     "when": "unlocked.candy_crane",
     "lasts": 15,
     "effect": "Small; also helps every free player present"
-   }
+   },
+   "fits": "Everyone in an arcade cheers for the same jackpot lights",
+   "lasts": "Follows everyone's income",
+   "stacking": "Multiplies with 2x Tokens for the owner; its point is the other people in the room"
+  },
+  {
+   "key": "drop_parachute",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Parachute Drop",
+   "description": "Every plushie you win floats down on a tiny parachute in its own colours. Looks only.",
+   "buyer": "Anyone who loves the second when the prize falls, and wants the arcade to look round",
+   "price": {
+    "robux": 69,
+    "why": "Seen at every win, by everyone near the machine; above a colour, below an animated claw",
+    "refs": [
+     "Steal An Egg Purple Trail 39",
+     "Dress To Impress runway effects 29-129"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "drop_parachute"
+    }
+   ],
+   "placements": [
+    "store",
+    "claw bench, with a free confetti drop beside it"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "drop_parachute"
+   },
+   "tests": [
+    "prize can be picked up at the same moment with and without it",
+    "eight at once on a cheap phone",
+    "other players can turn others' effects down"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with 15 minutes of tokens",
+   "fits": "The falling prize is the second everyone holds their breath for",
+   "lasts": "Colours come from the plushie, so new ones work without new art"
   }
  ],
  "store": {
@@ -648,6 +677,7 @@
     "products": [
      "starter_basket",
      "backpack_buddy",
+     "drop_parachute",
      "wrap_bubblegum",
      "wrap_octopus",
      "shelf_candy",
@@ -665,12 +695,64 @@
    {
     "name": "Tokens",
     "products": [
-     "tokens_15",
      "tokens_60",
      "tokens_120"
     ]
    }
-  ]
+  ],
+  "brief": {
+   "first_view": {
+    "newcomer": [
+     "starter_basket",
+     "backpack_buddy",
+     "drop_parachute"
+    ],
+    "regular": [
+     "double_tokens",
+     "wrap_octopus",
+     "tokens_60"
+    ],
+    "finisher": [
+     "shelf_candy",
+     "wrap_octopus",
+     "backpack_buddy"
+    ]
+   },
+   "featured": "Backpack Buddy, with the player's own newest plushie on their avatar; replaced by Patchwork Shelves during the event",
+   "pictures": {
+    "double_tokens": "two tokens leaving one plushie, not a pile",
+    "backpack_buddy": "the avatar from behind with a plushie peeking out",
+    "drop_parachute": "a plushie mid-air above an open hatch",
+    "wrap_octopus": "the player's current claw with arms half closed",
+    "tokens_60": "a jar, filled to the share of the next machine it covers"
+   },
+   "preview": {
+    "wraps": "on the player's current claw at the bench; one try grab with sound",
+    "shelf_candy": "own shelf re-dressed for 10 seconds, only for this player",
+    "backpack_buddy": "avatar turning with the newest plushie"
+   },
+   "world": [
+    {
+     "place": "token counter",
+     "show": "after machine 2 opens",
+     "free_choice": "tap shows what the shelves earn"
+    },
+    {
+     "place": "claw bench",
+     "show": "after the first claw upgrade",
+     "free_choice": "three free wraps on the same rack"
+    }
+   ],
+   "after": "The look appears on the claw within a second, with a short squeak; packs fly to the counter. Slow save: 'On its way. You can keep playing.'",
+   "owned_all": "Looks becomes a wardrobe with Equip; Boosts shows 'Yours' and Token Party",
+   "measure": [
+    "opened bench",
+    "tried on",
+    "prompt",
+    "equipped in the same session",
+    "still equipped after a week"
+   ]
+  }
  },
  "shared_tests": [
   "same receipt twice on one server",
@@ -686,6 +768,15 @@
   "price shown equals the price in the Roblox prompt"
  ],
  "rejected": [
+  {
+   "offer": "Token Cup, 15 minutes for 25",
+   "why": "Simulated: bought every five hours it opened the last machine no sooner, and three minutes sooner at its best moment. A cheap product that does nothing teaches people not to buy",
+   "repeat": "repeatable",
+   "economy": {
+    "minutes": 15,
+    "when": "unlocked.candy_crane"
+   }
+  },
   {
    "offer": "Shelf Space +3 (pass, 99)",
    "why": "Simulated: only 8 % faster, but all permanents together then reach 50 % of free time. It also sells a limit that the game lets everyone raise with tokens. Cut"
@@ -721,6 +812,41 @@
   {
    "offer": "Gift versions of passes",
    "why": "Common in comparable games and reasonable later; needs recipient choice, ownership check and regional-price handling"
+  }
+ ],
+ "alternatives": [
+  {
+   "thesis": "Get there sooner",
+   "offers": [
+    "2x Tokens",
+    "2x prize value",
+    "four token sizes",
+    "faster claw",
+    "skip a machine"
+   ],
+   "why_not": "Five answers to one wish. Everything together opened the last machine in about a third of the free time, and a free player sees a shop about hurrying"
+  },
+  {
+   "thesis": "Arcade night with friends",
+   "offers": [
+    "Token Party",
+    "gift a plushie copy",
+    "room themes for the whole server",
+    "duo claws"
+   ],
+   "why_not": "Strongest feeling, but it needs a two-player machine that does not exist at launch. Token Party and the Duo Machine carry it into later updates"
+  },
+  {
+   "thesis": "Make it mine",
+   "offers": [
+    "wraps",
+    "Parachute Drop",
+    "Backpack Buddy",
+    "shelf themes",
+    "one token pass"
+   ],
+   "chosen": true,
+   "why": "Grows with the collection, harms nobody, and reuses the items people already earn"
   }
  ]
 }

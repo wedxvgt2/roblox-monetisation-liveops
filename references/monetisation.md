@@ -1,4 +1,6 @@
-# What to sell
+# Why people pay, and known patterns
+
+Create first with `invent.md`. Use this page afterwards to check motives and to look up what a known pattern costs. A plan made only from this page is a generic plan.
 
 ## Why players pay
 
@@ -23,7 +25,7 @@ Never: prompts they did not ask for, false scarcity or discounts, unclear durati
 
 ## Pattern library
 
-Options, not a checklist. Most games need four or five. "Econ" says how it touches the economy and whether to simulate. Build cost is relative: S config and an icon, M a system or several assets, L ongoing work. Commercial roles are inferred from what comparables list (`evidence.md`).
+Options, not a checklist. For each one you keep, write what this game's version does that another game's could not. "Econ" says how it touches the economy and whether to simulate. Build cost is relative: S config and an icon, M a system or several assets, L ongoing work. Commercial roles are inferred from what comparables list (`evidence.md`).
 
 ### Permanent (pass, or saved product)
 
@@ -45,7 +47,7 @@ Gets: badge, area, small perks. Valued: status. Econ: depends on perks. Build M.
 ### Repeatable (developer product)
 
 **Currency pack**
-Gets: soft currency, best sized from the player's current income and shown as an exact amount and a share of their next goal. Fits: any priced ladder. Offer: where the player is slightly short. Econ: strong; check what share of the content one pack skips. Build S. Role: repeat purchase. Risk: if the currency buys random rolls **or upgrades that raise luck**, those become paid random items; the largest pack can swallow a small launch; a pack that changes nothing the buyer can feel costs trust.
+Gets: soft currency shown as an exact amount and a share of the next goal; sizing rules in `pricing.md`. Fits: any priced ladder. Offer: where the player is slightly short. Econ: strong; check what share of the content one pack skips. Build S. Role: repeat purchase. Risk: if the currency buys random rolls **or upgrades that raise luck**, those become paid random items; the largest pack can swallow a small launch; a pack that changes nothing the buyer can feel costs trust.
 
 **Second chance** (revive, restart the hour)
 Gets: another try. Fits: runs, horror, obbies. Offer: a small button on the result screen, beside a larger free retry. Econ: none, or ranking. Build S. Role: main repeatable in co-op. Risk: difficulty tuned to sell it. Keep one free retry, cap per run, mark or exclude ranked runs.

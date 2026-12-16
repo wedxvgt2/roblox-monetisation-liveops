@@ -22,14 +22,15 @@ Comparable games sell currency and luck side by side. Here tokens pay for plays,
 
 Two changes remove the problem (`economy_patch`): **plays are free**, and **the charm is earned**, one level per six different plushies. Simulated over 12 seeds, machine 6 opens after 9.8 h instead of 10.2 h, which is within noise. Play costs were under 0.1 % of what players spend. This is our reading of the policy, not a ruling; ask Roblox if in doubt. One open point for programming: whether a grab holds must follow from the player's aim and the claw's shown grip, not from a hidden roll that tokens improve.
 
-## Ten products at launch, eight different offers
+## Ten products at launch, nine different offers
 
 | Product | Type | Proposed | Observed elsewhere (16 December 2026) | Job |
 |---|---|---|---|---|
 | 2x Tokens | pass | 149 | Snipe 149, Throw Food 99, Steal An Egg 299 | main value |
 | Night Shift, 2x while away | pass | 39 | Snipe 39, Roll for Cars 39, Throw Food 49 | short sessions |
 | Starter Basket: rosette and gingham wrap | once | 49 | Snipe 49, Steal a Brainrot 189 | safe first purchase |
-| Token Cup, Jar, Trunk | repeatable | 25, 79, 149 | money packs 24-199 | slightly short of a goal |
+| Parachute Drop | looks | 69 | trails 39, runway effects 29-129 | the second when a prize falls |
+| Token Jar, Trunk | repeatable | 79, 149 | money packs 59-199 | slightly short of a goal |
 | Bubblegum Wrap, Octopus Claw Wrap | looks | 49, 199 | treadmills and trails 15-299 | the tool they always see |
 | Candy Shop Shelves | looks | 99 | base skins 399-699 | whole wall, shown to visitors |
 | Backpack Buddy: wear a plushie you won | looks | 79 | no direct match | the collection, carried everywhere |
@@ -55,7 +56,6 @@ A free player reaches every machine and every plushie. A casual free player (20 
 
 | Pack, bought once at its best moment | Pays for | Next machine opens sooner by |
 |---|---|---|
-| Cup, "15 minutes" | 29 % of machine 3 | 3 min |
 | Jar, "60 minutes" | 31 % of machine 4 | 10 min |
 | Trunk, "120 minutes" | 26 % of machine 5 | 35 min |
 
@@ -65,10 +65,17 @@ By machine 6 a single pack leaves no measurable trace. Over a long horizon, buye
 
 1. **Shelf Space pass cut.** Only 8 % faster, yet with it all passes together fell to the 50 % floor, and it sold a limit the game sets itself.
 2. **Three-hour pack cut to two hours.** With all passes and one an hour, the last machine arrived in 36 % of the free time.
-3. **Starter Basket tokens removed.** Even an hour of shelf income at that stage brought machine 3 two minutes closer. A second look is worth more to the buyer.
-4. **Packs never mention minutes.** The card shows the exact amount and the share of the next machine.
+3. **Starter Basket tokens removed.** Even an hour of shelf income at that stage brought machine 3 two minutes closer.
+4. **Token Cup cut** (25 Robux, 15 minutes). Bought every five hours it changed nothing at the end and three minutes at its best moment.
+5. **Packs never mention minutes.** The card shows the exact amount and the share of the next machine.
+
+**What `--matrix` adds** (10 seeds): buyers of 2x Tokens reach the end sooner, then wait longer (5.2 h becomes 9.6 h), and only 7 in 10 complete the collection, against all free players. At 1.5x both were no better (11.8 h, 7 in 10), so the pass is not the cause: after machine 6 there is nothing new. The answers are Midnight Museum, finished before launch, and a request to the economy specialist: an earned way to finish the last missing plushie. A Jar every five hours also reaches the end no sooner; it is for the evening you are short of machine 4, and the store offers it only there.
 
 Approximate: a purchase lands up to 20 plays late, and "every hour" is an assumed habit. Not simulated: whether anyone buys, aiming skill, trading, gifts, several players at once, looks, the event.
+
+## Why this portfolio and not the others
+
+Three were drafted: *get there sooner* (five answers to one wish), *arcade night with friends* (the warmest, but it needs a machine for two that does not exist yet) and *make it mine*, chosen. Friends come back in week 9. The reasons, the store brief and the review are in `monetisation.json`.
 
 ## Roadmap
 
@@ -98,7 +105,7 @@ Buttons buy four looks at fixed prices. Two take about 85 minutes, inside the 13
 ## Handoffs
 
 - **Economy:** decide on the patch above; it belongs in spec v10. `econsim check` on it finds no defects and one new weak spot: without charm purchases, some players go up to an hour around 2.5 h with nothing to buy or find. That needs a small purchase or goal there. Look at the stretch between machines 5 and 6 too.
-- **Programming:** `PlushieProducts.luau`; rules P1-P16 and receipt storage in `../../references/implementation.md`. Special cases: quoted pack amounts (P12), party minutes after shutdown (P13), Buttons conversion (P14).
+- **Programming:** `PlushieProducts.luau`; rules P1-P20 and receipt storage in `../../references/implementation.md`. Special cases: quoted pack amounts (P12), party minutes after shutdown (P13), Buttons conversion (P14).
 - **UI:** pack cards with amount and share of the next machine; looks first in the store; free wraps beside paid ones.
 - **Modelling and graphics:** wraps fit all seven claw models and keep each tier readable; every plushie fits one back attachment.
 - **Map:** space for a sheet-covered machine 7, and for a giant claw in the middle of the arcade.

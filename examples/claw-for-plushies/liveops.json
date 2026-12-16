@@ -20,7 +20,8 @@
     "review": 6,
     "test": 8
    }
-  }
+  },
+  "launch_date": "2027-02-13"
  },
  "instrumentation": {
   "onboarding": [
@@ -217,7 +218,9 @@
    "rollback": {
     "flag": "challenges_enabled",
     "keep": "earned ribbons"
-   }
+   },
+   "new_action": "Arrange your shelf to solve ten small puzzles, such as three plushies that share a colour",
+   "ready": "launch"
   },
   {
    "id": "u3_midnight_museum",
@@ -236,7 +239,7 @@
    "content": [
     {
      "id": "machine7",
-     "what": "Midnight Museum machine, behind the sheet-covered machine visible since launch"
+     "what": "Midnight Museum machine, behind the sheet-covered machine visible since launch. It is dark inside: a small lamp follows the claw, so the player has to look before dropping"
     },
     {
      "id": "plushies",
@@ -353,7 +356,9 @@
    "rollback": {
     "flag": "machine7_enabled",
     "keep": "plushies won and tokens spent"
-   }
+   },
+   "new_action": "Play a machine in the dark, where you see plushies only while your lamp points at them",
+   "ready": "launch"
   },
   {
    "id": "u4_guest_plushies",
@@ -372,7 +377,7 @@
    "content": [
     {
      "id": "guests",
-     "what": "3 plushies, one each in machines 1, 2 and 3"
+     "what": "3 plushies, one each in machines 1, 2 and 3. The hermit crab lies under the others, so the pile must be cleared first; odds shown in the index include it"
     }
    ],
    "systems": {
@@ -438,7 +443,8 @@
    "rollback": {
     "flag": "guests_1",
     "keep": "plushies already won"
-   }
+   },
+   "new_action": "Catch a hermit crab that hides under other plushies in machine 1, so you must clear the pile first"
   },
   {
    "id": "e1_giant_claw",
@@ -542,11 +548,31 @@
       "Giant Claw round: 20, or 30 for a win"
      ],
      "sinks": [
-      "button shop: ribbon 120, wrap 300, lamp 300, finish 230"
+      {
+       "id": "ribbon",
+       "cost": 120,
+       "core": true
+      },
+      {
+       "id": "wrap",
+       "cost": 300,
+       "core": true
+      },
+      {
+       "id": "lamp",
+       "cost": 300,
+       "core": false
+      },
+      {
+       "id": "finish",
+       "cost": 230,
+       "core": false
+      }
      ],
      "sold": false,
      "pace": "Planned for 5 Buttons a minute (3 to 4 catches a minute plus one round every 8 minutes), so ribbon and wrap take about 85 minutes and everything about 190. Check the rate in the rehearsal",
-     "at_end": "Buttons stop at the end time; the shop stays open 7 more days; then leftovers convert once to shelf income, 10 s each, capped at 20 minutes"
+     "at_end": "Buttons stop at the end time; the shop stays open 7 more days; then leftovers convert once to shelf income, 10 s each, capped at 20 minutes",
+     "per_minute": 5
     },
     "late_join": "Ribbon and wrap take 90 minutes, so a player who arrives with four days left can still finish them",
     "unclaimed": "Shop open 7 days after the end; the conversion runs at the next join, whenever that is",
@@ -585,7 +611,8 @@
    "rollback": {
     "flag": "giant_claw_enabled",
     "keep": "Buttons, owned looks and the Patchwork Shelves product"
-   }
+   },
+   "new_action": "Lift one huge capsule together, by holding and letting go at the same moment"
   },
   {
    "id": "u5_duo_machine",
@@ -655,7 +682,8 @@
    "rollback": {
     "flag": "duo_enabled",
     "keep": "emotes and unused party minutes"
-   }
+   },
+   "new_action": "Steer one claw with a friend, each with half the controls"
   },
   {
    "id": "u6_small_drop",
@@ -711,7 +739,8 @@
    "rollback": {
     "flag": "drop_1",
     "keep": "earned ribbons"
-   }
+   },
+   "new_action": "routine: four more goals for owned plushies"
   }
  ],
  "experiments": [
@@ -735,6 +764,38 @@
     "traffic mix changing with an ad campaign"
    ],
    "decide": "Ship if step 5 rises and D1 is not significantly down"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "Capsule Rain",
+   "kind": "event",
+   "pull": "prizes fall from the ceiling for an hour",
+   "why_not": "People come to receive, not to play; nothing is left when it ends"
+  },
+  {
+   "name": "Plushie Rescue",
+   "kind": "event",
+   "pull": "find lost plushies hidden round the arcade",
+   "why_not": "One small room: a guide solves it in minutes. Good later, if the arcade grows"
+  },
+  {
+   "name": "Claw Race",
+   "kind": "event",
+   "pull": "two teams, most catches wins",
+   "why_not": "Higher claws win, so it punishes new players; the shared lift does not"
+  },
+  {
+   "name": "Machine builder",
+   "kind": "update",
+   "pull": "fill your own machine for visitors",
+   "why_not": "Best idea on the list and the largest: needs saving, moderation of layouts and a reason to visit. Prototype only if Duo Machine shows people play for each other"
+  },
+  {
+   "name": "Token shop for finishes",
+   "kind": "update",
+   "pull": "spend late tokens",
+   "why_not": "Hours of income lie idle at the end, so a use is needed, but buying finishes empties the surprise. Asked of the economy specialist instead"
   }
  ]
 }

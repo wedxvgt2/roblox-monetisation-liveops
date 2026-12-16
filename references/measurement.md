@@ -1,4 +1,6 @@
-# Measurement, diagnosis, experiments
+# Measurement, experiments, revenue
+
+Working out why a number moved is in `diagnosis.md`.
 
 ## Metrics
 
@@ -42,54 +44,51 @@ Rules for programming:
 - Do not change event meaning mid-experiment.
 - Never log names, chat, exact age, or anything identifying. No outside trackers. Roblox's aggregate dashboards answer these questions.
 
-## Why did a number move?
-
-Go in order and stop at the first real cause. Skipping to "add a reward" is the usual mistake.
-
-1. **Is it real?** Same weekday, enough players, several days, dashboard complete.
-2. **Is it broken?** Errors, failed saves or purchases, load time, one device or region, a Roblox outage.
-3. **Who changed?** Traffic source, age group, new against returning. Ads bring weaker cohorts that lower averages without the game getting worse.
-4. **Where?** Which funnel step, stage or product.
-5. **What changed for them?** Update, event end, price, competitor, school holiday.
-6. **Why?** Watch five players in that spot, read comments. Data shows where, people show why.
-
-| Looks like | Often is | Check first |
-|---|---|---|
-| Low conversion | too few reach the moment an offer makes sense | conversion among players past that stage |
-| Low D1 | first ten minutes, wrong audience from the tile | onboarding steps, source |
-| D1 fine, D7 weak | middle thins out | stage times, last activity before leaving |
-| Spend up, retention down | pushy offers or burnt content | pass owners' horizon |
-| ARPPU jump | one or two buyers | purchase count |
-| Event peak, then below baseline | event replaced the normal loop | week after, event-only players |
-
-Then rank options:
-
-| Weigh | Prefer |
-|---|---|
-| Evidence | seen in data and in observed play |
-| Player benefit | better for non-buyers too |
-| Commercial relevance | affects many, or the step before buying |
-| Cost and risk | small, flagged, no economy change |
-| Reversibility | can be undone without taking anything away |
-
-Recommend one change, the number expected to move, and when to look.
-
 ## Experiments
 
-Use Roblox's built-in experiments (Configs). Write this before starting; the spec has the fields:
+Use Roblox's built-in experiments (Configs). Facts read 2026-12-16: up to two variants and a control for in-game tests; 14 to 60 days; nothing can be edited once scheduled; **payer conversion, revenue per user and playtime are counted per enrolled player over the whole test, not per day**. Up to three of your own logged events can be metrics, so log them first.
 
-- Hypothesis with a reason, one config key, one control and normally one variant.
-- One primary metric that decides; secondary to explain; guardrails that can veto, always including a retention or playtime measure.
-- Players needed: `liveops.py sample --base --lift`. Example: detecting 2.0 % → 2.4 % daily conversion needs about 21,000 players *per group*. Roblox shows its own minimum detectable effect; that wins.
-- 14-60 days, whole weeks, not across an update or event, no Managed Pricing test on the same products.
-- Decision rule for better, worse and no clear difference. "No clear difference" keeps the simpler or kinder version.
+Write this before starting; the spec has the fields:
 
-Do not stop when it looks good on day three. Early harm is the exception: stop on it. Do not slice until something wins.
+- Hypothesis with a reason, one config key, one control, normally one variant.
+- One primary metric that decides; secondary ones explain; guardrails can veto, always including a retention or playtime measure.
+- Players: `liveops.py sample --base 0.05 --lift 0.2 --daily 400`. The base is the share of *enrolled players who buy at least once during the test*, usually higher than daily conversion. Example: 2.0 % → 2.4 % needs about 21,000 players **per group**; a second variant raises that to about 25,600, because two chances to win need a stricter line. Halving the effect needs four times the players. Roblox's own minimum detectable effect wins over this estimate.
+- Who: new players for first-session changes, everyone for store changes. Never enrol people who cannot meet the change; they only blur it.
+- People in one round are not independent: fifty players in five lobbies are closer to five observations than to fifty. Split by player only for what others cannot see; otherwise count lobbies.
+- When: whole weeks, no update, event, holiday start, ad burst or Managed Pricing test on the same products. Two tests at once only if they cannot touch the same decision.
+- Decision rule for better, worse and no clear difference, written down now. "No clear difference" keeps the simpler or kinder version.
 
-**Too few players** (most new games): fix obvious things, ship behind a flag, compare weeks honestly, watch people play. Only large effects are visible; say so.
+Do not stop when it looks good on day three: early leads are mostly chance. Stopping for harm is different. Check the first day for errors and collapsing playtime, then leave it. Do not slice by device, age and country until something wins; a surprising slice is the next hypothesis.
+
+### Too few players to test
+
+`sample --base 0.05 --players 2000` says what is visible: about +60 % or nothing. Most new games are here. Use, in this order:
+
+| Way | Good for | Honest limit |
+|---|---|---|
+| Watch five newcomers, silent, on phones | confusion, missed offers, dull minutes | why, not how many |
+| Fix what is plainly wrong, behind a flag | errors, unclear words, unreachable buttons | no measured effect |
+| Measure nearer the change | opened the bench, tried on, reached goal 2: high base rates need far fewer players | a step, not money or return |
+| Week before / week after, same weekdays, plus one number the change cannot move | large effects | season, traffic, luck |
+| On, off, on again | store order, hints, event rules | memory of the first version |
+| Ask ten regulars to choose between two pictures | looks, names | taste of fans |
+
+`liveops.py compare --a 12/300 --b 19/310` gives the plausible range for two small groups. When it contains zero, say "cannot tell", never "no effect" and never "promising".
 
 **Not allowed:** testing pressure, hidden odds or confusing copy; worse treatment for children; selecting heavy spenders for higher prices or extra prompts; making the free game worse to see who pays.
 
 ## Revenue scenarios
 
-`liveops.py revenue` turns labelled inputs into Robux spent, earned and cash value. Use three wide scenarios, and use them for questions such as "could this cover the ad budget?", never as a forecast. With cautious guesses, cash value per new player in the first month is often a cent or less. Paid acquisition then rarely pays for itself directly: buy just enough plays to learn, and put effort into return and word of mouth.
+Once-only products run dry: each player buys once, so their income follows the number of **new** eligible players, not daily players. Give them a short `days` or a falling rate, and let repeats and new looks carry the later months.
+
+`liveops.py revenue scenarios.json` keeps these apart: **players spend** → **you earn** (after Roblox's share) plus Creator Rewards → **worth in cash** (DevEx rate, minimum, account must qualify) → **left after costs** (ads, development, running). Roblox's share is never your income, and cash worth is not profit.
+
+Spending can be entered one of three ways; do a second way as a cross-check:
+
+| Way | Good when |
+|---|---|
+| conversion × spend per paying day | you have a dashboard |
+| product mix: purchases per 1,000 daily players for each product | you want to see what the portfolio must do |
+| Robux per hour played | no data at all: one small disclosed game saw about 2.3 (`journeys.md`) |
+
+Read the bottom first: which input moves the result most, and is it a guess? That is the next thing to measure. Use three wide scenarios for questions ("could this ever cover the ad budget?", "how many players would two weeks of work need?"), never as a forecast. Vary a pessimistic one until it hurts. With cautious guesses a new player is worth about a cent or less in the first month, so paid traffic buys learning, not profit.

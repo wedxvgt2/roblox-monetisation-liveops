@@ -1,0 +1,38 @@
+FREE PLAYER (typical, 8 seeds, 14 days; assumed behaviour; active play time)
+  layer4 17m (8/8)  layer6 68m (8/8)  layer8 4.1h (8/8)  rebirth1 6.2h (8/8)  rebirth2 8.8h (8/8)
+      collection finished 4.3h (8/8), longest wait for something meaningful 63m, end income x1.0
+
+PERMANENT PURCHASES: time to each milestone as a share of the free player's
+  rich_ore  [{"pay_ore": 1.5}]
+      layer4 80%  layer6 69%  layer8 62%  rebirth1 65%  rebirth2 65%
+      saves 3.0h of play before rebirth2, collection finished 2.6h (7/8), longest wait for something meaningful 72m, end income x2.5
+
+REPEATABLE BOOSTS
+  pay_day, one per hour of play
+      layer4 80%  layer6 86%  layer8 82%  rebirth1 87%  rebirth2 87%
+      saves 67m of play before rebirth2, collection finished 3.6h (7/8), longest wait for something meaningful 65m, end income x1.3
+  pay_day, always on (upper bound)
+      layer4 80%  layer6 69%  layer8 62%  rebirth1 65%  rebirth2 65%
+      saves 3.0h of play before rebirth2, collection finished 2.6h (7/8), longest wait for something meaningful 72m, end income x2.5
+
+CURRENCY PACKS (minutes x passive income at that moment, or a share of the next goal's price)
+  ore_cart 59 Robux, 20% of the next goal, bought once, at its useful moment
+      layer4 100%  layer6 100%  layer8 90%  rebirth1 97%  rebirth2 97%
+      saves 14m of play before rebirth2, collection finished 4.1h (8/8), longest wait for something meaningful 73m, end income x1.0
+      bought by 8/8 at 17m: pays 20% of the next zone, reached 4m sooner (median, same seeds)
+  ore_cart 59 Robux, 20% of the next goal, one per hour of play
+      layer4 91%  layer6 95%  layer8 89%  rebirth1 89%  rebirth2 91%
+      saves 47m of play before rebirth2, collection finished 3.8h (8/8), longest wait for something meaningful 62m, end income x0.9
+
+HEAVIEST BUYER
+  every permanent purchase and ore_cart once per hour of play
+      layer4 76%  layer6 70%  layer8 59%  rebirth1 63%  rebirth2 64%
+      saves 3.2h of play before rebirth2, collection finished 2.7h (8/8), longest wait for something meaningful 101m, end income x2.5
+
+REJECTED PRODUCTS, for the record
+  Rich Ore at 2x  {"sim": {"pay_ore": 2}, "when": "unlocked.stone"}
+      layer4 70%  layer6 57%  layer8 48%  rebirth1 51%  rebirth2 51%
+      saves 4.3h of play before rebirth2, collection finished 2.2h (8/8), longest wait for something meaningful 2.1h, end income x4.0
+
+OFFERS: 0 DEFECT, 1 CONCERN, 0 NEEDS DATA
+  [CONCERN] heaviest buyer: longest wait for something meaningful grows from 63m to 101m after paying

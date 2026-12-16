@@ -9,35 +9,45 @@ Sell things a happy player is glad to have bought, and ship updates that give pe
 
 ## Start here
 
-Find which job it is and load only what that job needs.
+Find the job and load only what it needs. Most jobs need one or two files.
 
 | Job | Load |
 |---|---|
-| Decide what to sell | `references/monetisation.md`, then `references/pricing.md` |
-| Price, trim or review a portfolio; store and prompts; free vs paid | `references/pricing.md` |
-| Plan launch content, updates, events, returns | `references/liveops.md` |
-| Metrics, what to log, why a number moved, A/B tests | `references/measurement.md` |
-| Receipts, ownership, saving, test cases | `references/implementation.md` |
-| Write or read the JSON specs; hand work to other specialists | `references/formats.md` |
-| Anything touching Roblox rules, shares, limits or APIs | `references/platform.md` (dated; has a recheck list) |
-| What successful games sell and how often they update | `references/evidence.md` (dated) |
+| Invent products, updates or events; attack a plan; "is this any good?" | `references/invent.md` |
+| Build, trim, price or review a portfolio; free against paid | `references/pricing.md` (known patterns and motives: `references/monetisation.md`) |
+| Shop layout, cards, previews, offers in the world, UI or art brief | `references/store.md` |
+| Launch content, roadmap, updates, events, what agents can keep up | `references/liveops.md` |
+| People leave, do not buy, or a number moved | `references/diagnosis.md` |
+| Getting discovered, ads, staged launch | `references/growth.md` |
+| What to log, A/B tests, small samples, revenue scenarios | `references/measurement.md` |
+| Receipts, ownership, sessions, event clocks, test cases | `references/implementation.md` |
+| JSON fields, handing work to other specialists | `references/formats.md` |
+| Roblox rules, shares, limits, APIs (dated; has a recheck list) | `references/platform.md` |
+| Why hits sell what they sell; what players did minute by minute; events as played | `references/journeys.md`; price and catalogue tables in `references/evidence.md` (both dated) |
 
-Nearest worked example first: `examples/claw-for-plushies/` (collection simulator: portfolio cut by simulation, roadmap, one full event) or `examples/lost-luggage/` (co-op spotting game with no economy, where most collection-game products would be wrong).
+Open a worked example when the game is close to it, for the shape and depth of the result, never to copy its products:
+
+| Example | Its lesson |
+|---|---|
+| `examples/claw-for-plushies/` | collection with steady income: portfolio cut by simulation, roadmap, one full event, store brief |
+| `examples/deepdown-diggers/` | collection by *doing*: no steady income, resets, so minute packs and 2x income are wrong |
+| `examples/lost-luggage/` | co-op spotting, no economy |
+| `examples/curtain-call/` | creative and social, no economy: moments and self-expression |
 
 ## Workflow
 
-1. **Read the inputs.** Concept, loop, audience, reference games and exact twist from `roblox-game-design`; currencies, pacing, content horizon and constraints from `roblox-economy-design`. Look for an existing concept note, map or economy before assuming one. If the loop is unproven, say so: plan the portfolio, but do not build it before people replay the game for free.
-2. **Name the verb and what players show off.** The verb is never sold. What others can see is where cosmetics work.
-3. **Check comparables now**, not from memory: `python scripts/storefront.py UNIVERSE_ID ...` reads live public passes, products, prices and events. A listed product proves it exists, not that it sells.
-4. **Choose a launch portfolio sized to the game.** Start from 4 to 10 different offers; the table in `references/pricing.md` says when fewer or more is right. For each: who buys it, why they are happy a week later, what it does to a free player. Write down what you rejected and why.
-5. **Price** from comparables and role in the portfolio, label it a hypothesis, then let Roblox's Managed Pricing or an experiment refine it.
-6. **Simulate anything that touches progress**: `python scripts/liveops.py offers monetisation.json` runs free and paid players, including purchases made mid-run, through the economy simulator. Cut what burns the content, and what the buyer would not feel.
-7. **Plan updates from evidence of need**: where content runs out, where players stall, what they repeat. Set the rhythm from measured hours to make, review and test. Each update has a trigger, one objective, a reason to return, and a rollback.
-8. **Define measurement before launch**: the few events that answer named questions.
-9. **Write the specs and run** `python scripts/liveops.py check monetisation.json liveops.json`. Fix every DEFECT; fix or answer each CONCERN; leave NEEDS DATA visible.
-10. **Hand off** with the blocks in `references/formats.md`. After launch, go back to step 7 with data.
+1. **Read the inputs.** Concept, loop, audience, reference games and exact twist from `roblox-game-design`; currencies, pacing, content horizon and constraints from `roblox-economy-design`. Look for existing files before assuming. If the loop is unproven, say so: build nothing for sale until people replay the game for free. That delays **building**, not designing: plan the shop the game deserves once it passes.
+2. **See it as a player.** Write the first session minute by minute and the numbers that block the next step. Read the comparables now, not from memory: `storefront.py UNIVERSE_ID --shape`. A listed product proves an offer, not a sale.
+3. **Invent, then compare.** Seven lenses, twelve or more products, three rival portfolios with different theses (`invent.md`). Choose one; record the losers.
+4. **Make it a portfolio.** Relations between products, size, prices with reasons (`pricing.md`). Usually 4 to 10 different offers, with a build order: which is made first, and what each later one waits for (`available.from` an update). Fewer only when the extra ideas failed the seven questions by name, not because the game is new.
+5. **Simulate anything that touches progress** (no economy and nothing sold that speeds anything up: skip to 6): first `econsim.py check` on the economy you were given (a shop on a broken economy is wasted), then `liveops.py offers`, then `--matrix`. Look beyond time to the last stage: finds skipped, waits that grow, money that loses meaning. Cut what burns content and what the buyer would not feel.
+6. **Plan updates from need:** where content ends, where players stall, what they repeat. At least three rejected ideas. Every update answers "what can I do on Saturday that I could not on Friday?", with trigger, reason to return, hours and rollback.
+7. **Define measurement before launch:** few events, each with its question.
+8. **Attack your own plan** (`invent.md`, section 7). Correct but dull is a reason to redo step 3. Write in `meta.review` what changed.
+9. **Write the specs, run `check`.** Fix every DEFECT, fix or answer each CONCERN, leave NEEDS DATA visible. Ask: could another specialist build this without inventing anything?
+10. **Hand off** (`formats.md`). After launch: `diagnosis.md`, one change at a time.
 
-A small question gets a small answer: one product review does not need ten steps or a spec.
+A small question gets a small answer: one product review needs the seven questions in `invent.md`, not ten steps or a spec.
 
 ## Laws
 
@@ -55,21 +65,21 @@ A small question gets a small answer: one product review does not need ten steps
 ## Tools
 
 ```
-python scripts/storefront.py UNIVERSE_ID [--place PLACE_ID] [--json]   live public storefront and event history
-python scripts/storefront.py --top-earning 60                          Roblox's Top Earning order (relative spend only)
+python scripts/storefront.py UNIVERSE_ID [--shape | --full | --json]   live public store and event history; --place ID, --top-earning 60
 python scripts/liveops.py check   monetisation.json liveops.json       DEFECT / CONCERN / NEEDS DATA
-python scripts/liveops.py offers  monetisation.json [liveops.json]     free vs paid pacing, packs, boosts, updates (--profile casual, --days, --seeds)
-python scripts/liveops.py revenue scenarios.json                       spent -> earned -> USD, labelled inputs only
-python scripts/liveops.py sample  --base 0.02 --lift 0.2               players an A/B test needs
+python scripts/liveops.py offers  monetisation.json [liveops.json]     each purchase, pack, boost and update against free play
+python scripts/liveops.py offers  monetisation.json --matrix           casual, typical, efficient x every way of paying (minutes to run)
+python scripts/liveops.py revenue scenarios.json                       spent, earned, cash worth, after costs; which guess matters most
+python scripts/liveops.py sample  --base 0.05 --lift 0.2 [--daily 400]  players an A/B test needs; --players 2000: what they could show
+python scripts/liveops.py compare --a 12/300 --b 19/310                plausible range for two small groups
 python scripts/liveops.py export  monetisation.json [liveops.json] --luau GameProducts.luau
-python scripts/receipt_model.py                                        why the receipt rules are what they are, under injected faults
+python scripts/receipt_model.py                                        what breaks when a receipt or session rule is left out
+python scripts/test_tools.py                                           regression suite; run it after changing a tool or example
 ```
 
 Python 3.10+, no packages. `offers` uses `econsim.py` from `roblox-economy-design` (found beside this skill or in the Claude or Codex skills folder; otherwise `--econsim PATH`).
 
-`selftest` on `liveops.py` and `--selftest` on `storefront.py` check the tools themselves.
-
-The checker proves a plan is consistent and breaks no rule it knows. It cannot tell whether anyone wants the product.
+The checker proves a plan is consistent and breaks no rule it knows. It cannot tell whether anyone wants the product, and a full `fits` field is not a good idea.
 
 ## Boundaries
 

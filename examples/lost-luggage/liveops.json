@@ -1,43 +1,290 @@
 {
  "meta": {
-  "game": "Lost Luggage", "version": 1, "date": "2026-12-15", "status": "hypothesis; triggers decide timing, not dates", "monetisation_spec": "monetisation.json",
-  "content_horizon": {"source": "arithmetic, see README: 60 tells, 10 shown per shift, random draw", "half_the_tells_in_a_shift_are_old": "from shift 5", "nine_in_ten_seen": "after 13 shifts, about 2 h of play"}
+  "game": "Lost Luggage",
+  "version": 2,
+  "date": "2026-12-16",
+  "status": "hypothesis; triggers decide timing, not dates",
+  "monetisation_spec": "monetisation.json",
+  "content_horizon": {
+   "source": "arithmetic, see README: 60 tells, 10 shown per shift, random draw",
+   "half_the_tells_in_a_shift_are_old": "from shift 5",
+   "nine_in_ten_seen": "after 13 shifts, about 2 h of play"
+  },
+  "launch_date": "2027-02-27",
+  "capacity": {
+   "source": "assumption until two updates are measured",
+   "per_week": {
+    "make": 24,
+    "review": 6,
+    "test": 8
+   }
+  }
  },
  "instrumentation": {
-  "onboarding": [{"name": "onboarding", "when": "steps 1 joined, 2 first stamp, 3 first correct quarantine, 4 first shift finished, 5 second shift started", "question": "Do new players understand the job?"}],
-  "funnel": [{"name": "store_purchase", "when": "1 store opened, 2 offer viewed, 3 prompt opened, 4 granted", "fields": ["sku", "placement"], "question": "Where does interest stop?"}],
+  "onboarding": [
+   {
+    "name": "onboarding",
+    "when": "steps 1 joined, 2 first stamp, 3 first correct quarantine, 4 first shift finished, 5 second shift started",
+    "question": "Do new players understand the job?"
+   }
+  ],
+  "funnel": [
+   {
+    "name": "store_purchase",
+    "when": "1 store opened, 2 offer viewed, 3 prompt opened, 4 granted",
+    "fields": [
+     "sku",
+     "placement"
+    ],
+    "question": "Where does interest stop?"
+   }
+  ],
   "custom": [
-   {"name": "TellSeen", "when": "a tell is resolved; value 1 if the crew was right", "fields": ["tell", "seen_before"], "question": "Which tells are unfair, and when do crews run out of new ones?"},
-   {"name": "ShiftEnd", "when": "a shift ends; value = hours survived", "fields": ["result", "crew_size", "assisted"], "question": "Is a shift worth repeating?"}]
+   {
+    "name": "TellSeen",
+    "when": "a tell is resolved; value 1 if the crew was right",
+    "fields": [
+     "tell",
+     "seen_before"
+    ],
+    "question": "Which tells are unfair, and when do crews run out of new ones?"
+   },
+   {
+    "name": "ShiftEnd",
+    "when": "a shift ends; value = hours survived",
+    "fields": [
+     "result",
+     "crew_size",
+     "assisted"
+    ],
+    "question": "Is a shift worth repeating?"
+   }
+  ]
  },
  "updates": [
-  {"id": "u1_unfair_tells", "name": "Fairer Nights", "class": "maintenance", "horizon": "first week", "trigger": "Any tell with under 25 % or over 95 % correct after 500 sightings",
-   "objective": "Fix or cut unfair and obvious tells", "hypothesis": "Fewer crews quit after the first lost shift",
-   "content": [{"id": "retune", "what": "Retuned tells and clearer feedback on what was wrong"}], "systems": {"reuse": ["tell table"], "new": []}, "assets": {},
-   "economy": {"effect": "none: the game has no economy"}, "why_return": "Losses feel deserved",
-   "analytics": ["TellSeen", "ShiftEnd"], "tests": ["each changed tell seen on a small phone by someone who did not make it"], "rollback": {"flag": "per-tell enable list", "keep": "logbook entries"}},
-  {"id": "u2_tell_pack", "name": "Carry-On Pack", "class": "standard", "horizon": "first month, repeatable", "trigger": "Weekly regulars meet under 3 new tells per shift",
-   "objective": "Restore surprise for crews who know the set", "hypothesis": "Regulars play more shifts in the week after a pack than in the week before",
-   "content": [{"id": "tells", "what": "15 tells: 9 are parameters on existing props, 6 need a prop or sound"}, {"id": "logbook", "what": "15 logbook entries"}],
-   "systems": {"reuse": ["tell table", "logbook"], "new": []}, "assets": {"models": 4, "maps": 0, "ui": 0, "vfx": 1, "audio": 3},
-   "economy": {"effect": "none"}, "why_return": "Something in the familiar room is wrong in a new way",
-   "analytics": ["TellSeen", "ShiftEnd"], "tests": ["old and new tells never contradict each other", "new tells appear from shift 2 for new players"], "rollback": {"flag": "tell_pack_1", "keep": "logbook entries"}},
-  {"id": "e1_storm_night", "name": "Storm Night", "class": "seasonal", "horizon": "first three months", "trigger": "At least one tell pack shipped without a hotfix",
-   "objective": "Change how a shift plays for two weekends", "hypothesis": "Lapsed crews return together, and some stay for the next pack",
-   "content": [{"id": "storm", "what": "Power cuts hide the counter for seconds; the crew splits between torch and stamp"}, {"id": "postcards", "what": "3 postcards for the staff room"}],
-   "systems": {"reuse": ["shift timer", "tell table"], "new": ["power cut modifier"]}, "assets": {"models": 2, "maps": 0, "ui": 0, "vfx": 2, "audio": 3},
-   "economy": {"effect": "none; no event currency, rewards come from finished shifts"},
-   "rewards": [{"id": "postcards", "kind": "cosmetic", "after": "earnable in every later storm"}], "why_return": "The same job under a rule that changes teamwork",
-   "event": {"start": "2027-04-10T15:00:00Z", "end": "2027-04-19T15:00:00Z", "why_window": "Two weekends; the modifier then joins the normal random nights",
-    "core_minutes": 30, "budget": {"days_played": 3, "minutes_per_day": 30, "share": 0.6},
-    "late_join": "Three finished storm shifts are enough, possible in one evening", "unclaimed": "Postcards are granted at once; nothing to claim",
-    "returns": "Storms come back as a random night", "after": "Normal shifts return; storm is one of the random nights", "purchases_after": "Nothing is sold for the event"},
-   "analytics": ["ShiftEnd", "TellSeen"], "tests": ["power cut during a stamp", "event ends mid-shift: the shift finishes as a storm"], "rollback": {"flag": "storm_enabled", "keep": "postcards"}}
+  {
+   "id": "u1_unfair_tells",
+   "name": "Fairer Nights",
+   "class": "maintenance",
+   "horizon": "first week",
+   "trigger": "Any tell with under 25 % or over 95 % correct after 500 sightings",
+   "objective": "Fix or cut unfair and obvious tells",
+   "hypothesis": "Fewer crews quit after the first lost shift",
+   "content": [
+    {
+     "id": "retune",
+     "what": "Retuned tells and clearer feedback on what was wrong"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "tell table"
+    ],
+    "new": []
+   },
+   "assets": {},
+   "economy": {
+    "effect": "none: the game has no economy"
+   },
+   "why_return": "Losses feel deserved",
+   "analytics": [
+    "TellSeen",
+    "ShiftEnd"
+   ],
+   "tests": [
+    "each changed tell seen on a small phone by someone who did not make it"
+   ],
+   "rollback": {
+    "flag": "per-tell enable list",
+    "keep": "logbook entries"
+   },
+   "week": 1,
+   "work": {
+    "make": 6,
+    "review": 1,
+    "test": 4
+   }
+  },
+  {
+   "id": "u2_tell_pack",
+   "name": "Carry-On Pack",
+   "class": "standard",
+   "horizon": "first month, repeatable",
+   "trigger": "Weekly regulars meet under 3 new tells per shift",
+   "objective": "Restore surprise for crews who know the set",
+   "hypothesis": "Regulars play more shifts in the week after a pack than in the week before",
+   "content": [
+    {
+     "id": "tells",
+     "what": "15 tells: 9 are parameters on existing props, 6 need a prop or sound"
+    },
+    {
+     "id": "logbook",
+     "what": "15 logbook entries"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "tell table",
+     "logbook"
+    ],
+    "new": []
+   },
+   "assets": {
+    "models": 4,
+    "maps": 0,
+    "ui": 0,
+    "vfx": 1,
+    "audio": 3
+   },
+   "economy": {
+    "effect": "none"
+   },
+   "why_return": "Something in the familiar room is wrong in a new way",
+   "analytics": [
+    "TellSeen",
+    "ShiftEnd"
+   ],
+   "tests": [
+    "old and new tells never contradict each other",
+    "new tells appear from shift 2 for new players"
+   ],
+   "rollback": {
+    "flag": "tell_pack_1",
+    "keep": "logbook entries"
+   },
+   "new_action": "Question a traveller whose answers do not fit the suitcase",
+   "week": 4,
+   "work": {
+    "make": 18,
+    "review": 5,
+    "test": 8
+   }
+  },
+  {
+   "id": "e1_storm_night",
+   "name": "Storm Night",
+   "class": "seasonal",
+   "horizon": "first three months",
+   "trigger": "At least one tell pack shipped without a hotfix",
+   "objective": "Change how a shift plays for two weekends",
+   "hypothesis": "Lapsed crews return together, and some stay for the next pack",
+   "content": [
+    {
+     "id": "storm",
+     "what": "Power cuts hide the counter for seconds; the crew splits between torch and stamp"
+    },
+    {
+     "id": "postcards",
+     "what": "3 postcards for the staff room"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "shift timer",
+     "tell table"
+    ],
+    "new": [
+     "power cut modifier"
+    ]
+   },
+   "assets": {
+    "models": 2,
+    "maps": 0,
+    "ui": 0,
+    "vfx": 2,
+    "audio": 3
+   },
+   "economy": {
+    "effect": "none; no event currency, rewards come from finished shifts"
+   },
+   "rewards": [
+    {
+     "id": "postcards",
+     "kind": "cosmetic",
+     "after": "earnable in every later storm"
+    }
+   ],
+   "why_return": "The same job under a rule that changes teamwork",
+   "event": {
+    "start": "2027-04-10T15:00:00Z",
+    "end": "2027-04-19T15:00:00Z",
+    "why_window": "Two weekends; the modifier then joins the normal random nights",
+    "core_minutes": 30,
+    "budget": {
+     "days_played": 3,
+     "minutes_per_day": 30,
+     "share": 0.6
+    },
+    "late_join": "Three finished storm shifts are enough, possible in one evening",
+    "unclaimed": "Postcards are granted at once; nothing to claim",
+    "returns": "Storms come back as a random night",
+    "after": "Normal shifts return; storm is one of the random nights",
+    "purchases_after": "Nothing is sold for the event"
+   },
+   "analytics": [
+    "ShiftEnd",
+    "TellSeen"
+   ],
+   "tests": [
+    "power cut during a stamp",
+    "event ends mid-shift: the shift finishes as a storm"
+   ],
+   "rollback": {
+    "flag": "storm_enabled",
+    "keep": "postcards"
+   },
+   "new_action": "Split the crew: one holds the torch while the others stamp",
+   "week": 7,
+   "work": {
+    "make": 16,
+    "review": 4,
+    "test": 12
+   }
+  }
  ],
  "experiments": [
-  {"id": "x1_free_retry", "hypothesis": "Two free retries per shift instead of one raise second-shift starts more than they cost in Crew Second Chance sales",
-   "config_key": "FreeRetriesPerShift", "change": "1 (control) against 2", "primary": "onboarding funnel completion to step 5", "secondary": ["ARPU"], "guardrails": ["D1 retention", "session time"],
-   "days": 14, "base": 0.4, "lift": 0.08, "expected_players": 12000, "confounders": ["a tell pack shipping during the test"],
-   "decide": "Ship 2 if step 5 rises; lost sales alone do not reverse it"}
+  {
+   "id": "x1_free_retry",
+   "hypothesis": "Two free retries per shift instead of one raise second-shift starts more than they cost in Crew Second Chance sales",
+   "config_key": "FreeRetriesPerShift",
+   "change": "1 (control) against 2",
+   "primary": "onboarding funnel completion to step 5",
+   "secondary": [
+    "ARPU"
+   ],
+   "guardrails": [
+    "D1 retention",
+    "session time"
+   ],
+   "days": 14,
+   "base": 0.4,
+   "lift": 0.08,
+   "expected_players": 12000,
+   "confounders": [
+    "a tell pack shipping during the test"
+   ],
+   "decide": "Ship 2 if step 5 rises; lost sales alone do not reverse it"
+  }
+ ],
+ "candidates": [
+  {
+   "name": "Celebrity Night",
+   "kind": "event",
+   "pull": "famous guests with absurd luggage",
+   "why_not": "Funny once; jokes run out faster than rules"
+  },
+  {
+   "name": "Endless Night",
+   "kind": "update",
+   "pull": "how long can your crew last",
+   "why_not": "Only fair when there are far more tells; a crew would meet repeats within an hour"
+  },
+  {
+   "name": "Be the smuggler",
+   "kind": "update",
+   "pull": "one player hides something",
+   "why_not": "A second game with other players, skills and moderation. Prototype only if crews ask"
+  }
  ]
 }

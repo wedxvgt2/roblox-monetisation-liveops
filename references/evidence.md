@@ -1,6 +1,6 @@
 # Market evidence
 
-Observed **2026-12-15, about 12:50 UTC** with `scripts/storefront.py` (public endpoints, logged out). Prices are default Robux prices before regional, Plus or test pricing. Refresh before use: these change weekly.
+Observed **2026-12-15, about 12:50 UTC** with `scripts/storefront.py` (public endpoints, logged out). Prices are default Robux prices before regional, Plus or test pricing. Refresh before use: these change weekly. What players did in these games, minute by minute, and what developers disclosed is in `journeys.md`.
 
 **V** verified offering or figure · **I** inferred reasoning · **U** unknown. For every game below, sales per product, conversion, revenue and profit are **U**. Roblox's Top Earning chart gives only an order by Robux spent in the last seven days.
 
@@ -53,7 +53,20 @@ First-week figures count products that still exist today by creation date; remov
 - A long list costs these games little because they have players for every corner of it. A new game has not earned that yet.
 - Much of the length here is luck, eggs and spins: paid random items, with odds and regional duties.
 
-None of this shows which of these products earn. A listing is an offer, not a result.
+None of this shows which of these products earn. A listing is an offer, not a result. The mechanics behind it (one multiplier per bottleneck, then sizes) are in `journeys.md`.
+
+## Competitive, social and building games (V, 2026-12-16, 20:15 UTC)
+
+| Game (playing then) | Passes | Products on sale | What they sell |
+|---|---|---|---|
+| RIVALS (162K), shooter | 8 bundles, 59-1,425 | 187 | weapon and skin bundles 399-1,111, skin cases 289, gifts, task refresh 15 |
+| Murder Mystery 2 (191K), hidden role | 3: Radio 475, Elite 499, a bundle 3,399 | 156 | weapon looks at 1,699, themed event currency to 22,500, keys 100 |
+| Blade Ball (16K), reflex | 4: Trading Sign 112, VIP and Double Coins 240 | ~990 | sword looks 300-3,750, finishers, packs |
+| The Strongest Battlegrounds (51K), fighting | 7: kill sound 199, emote slots 99, private server with commands 499 | 56 | emotes, random emotes 25, boss spawn 299, donations |
+| Brookhaven (385K), role-play | 18, 35-599: vehicles, estates, pets, music, themes | 72 | parties and fireworks 5-9, gifts of passes |
+| Welcome to Bloxburg (14K), building | 8, 100-600: basements, floors, large plot, advanced placing | 52 | money 12-780, gifts of passes, private neighbourhood 149 a month |
+
+What carries over (I): competitive games sell the **look, sound and finish of the moment of contact**, and ways to express a win. Role-play sells **whole roles and places** (a vehicle, an estate), building sells **more ways to build**; both can use many passes because each is a different thing to own, not the same number again. What does not: prices in the thousands and cases come with years, trading and a very large audience; weapon bundles in a shooter need proof that they are not stronger.
 
 ## Update rhythm (V: gaps between published events; updates without an event page are missed)
 

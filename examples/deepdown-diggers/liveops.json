@@ -1,0 +1,462 @@
+{
+ "meta": {
+  "game": "Deepdown Diggers",
+  "version": 1,
+  "date": "2026-12-16",
+  "status": "hypothesis; triggers decide timing, not weeks",
+  "monetisation_spec": "monetisation.json",
+  "content_horizon": {
+   "source": "econsim, 8 seeds",
+   "typical": "all 32 ores after 4.3 h, core 4.1 h (day 6), first rebirth 6.2 h (day 9)",
+   "rich_ore_owner": "all ores after 2.6 h, rebirth on day 6",
+   "known_thin_place": "layers 7 and 8: up to an hour with nothing meaningful"
+  },
+  "horizon_day": 9,
+  "capacity": {
+   "source": "assumption until two updates are measured",
+   "per_week": {
+    "make": 24,
+    "review": 6,
+    "test": 8
+   }
+  },
+  "launch_date": "2027-03-05"
+ },
+ "instrumentation": {
+  "onboarding": [
+   {
+    "name": "onboarding",
+    "when": "1 joined, 2 first block, 3 first sale, 4 first pickaxe, 5 layer 2, 6 first geode",
+    "question": "Do newcomers reach the first geode?"
+   }
+  ],
+  "funnel": [
+   {
+    "name": "store_purchase",
+    "when": "1 store opened, 2 offer viewed, 3 prompt opened, 4 granted",
+    "fields": [
+     "sku",
+     "placement"
+    ],
+    "question": "Where does interest stop?"
+   }
+  ],
+  "custom": [
+   {
+    "name": "LayerOpened",
+    "when": "a layer opens for the first time; value = active minutes",
+    "fields": [
+     "layer",
+     "planet"
+    ],
+    "question": "Does real pace match the simulation?"
+   },
+   {
+    "name": "TripEnd",
+    "when": "ore sold, batched per minute; value = seconds since the last sale",
+    "fields": [
+     "layer",
+     "lift"
+    ],
+    "question": "Is the ride a rest or a chore?"
+   },
+   {
+    "name": "CampFound",
+    "when": "a lost camp is reached; value = minutes searched",
+    "fields": [
+     "camp"
+    ],
+    "question": "Are clues readable?"
+   },
+   {
+    "name": "DrillRound",
+    "when": "a drill round ends; value = players who broke at least five blocks",
+    "fields": [
+     "result"
+    ],
+    "question": "Do people stay for a second round?"
+   }
+  ]
+ },
+ "updates": [
+  {
+   "id": "u1_first_fixes",
+   "name": "First Fixes",
+   "class": "maintenance",
+   "horizon": "first week",
+   "week": 1,
+   "work": {
+    "make": 6,
+    "review": 1,
+    "test": 4
+   },
+   "trigger": "Three days of logs",
+   "objective": "Fix what stops newcomers before the first geode",
+   "hypothesis": "More newcomers open layer 2",
+   "content": [
+    {
+     "id": "fixes",
+     "what": "top bugs, one clarity change before layer 2"
+    }
+   ],
+   "assets": {},
+   "systems": {
+    "reuse": [
+     "all"
+    ]
+   },
+   "economy": {
+    "effect": "none"
+   },
+   "why_return": "It works, and a note says what players asked for",
+   "analytics": [
+    "onboarding"
+   ],
+   "tests": [
+    "purchases and saves again"
+   ],
+   "rollback": {
+    "flag": "none needed",
+    "keep": "everything"
+   }
+  },
+  {
+   "id": "u2_lost_expedition",
+   "name": "The Lost Expedition",
+   "class": "standard",
+   "horizon": "first month",
+   "week": 1,
+   "work": {
+    "make": 14,
+    "review": 3,
+    "test": 4
+   },
+   "trigger": "Finished before launch; on when 5 % of weekly players open layer 6",
+   "objective": "Fill the thin stretch in layers 6 to 8 with something other than more ore",
+   "hypothesis": "Players who reach layer 7 keep playing until the core",
+   "new_action": "Dig sideways, off the shaft, by following scratches, boot prints and lamp light to six buried camps",
+   "content": [
+    {
+     "id": "camps",
+     "what": "6 camps, two each in layers 6, 7 and 8, 15 to 40 blocks off the shaft; the place changes per player from 5 tested positions per camp"
+    },
+    {
+     "id": "clues",
+     "what": "3 clue types on the tunnel wall, each pointing one way"
+    },
+    {
+     "id": "diary",
+     "what": "6 diary pages, one joke and one clue to the next camp on each"
+    },
+    {
+     "id": "statue",
+     "what": "The expedition's statue at the surface grows one piece per camp, visible to others"
+    }
+   ],
+   "assets": {
+    "models": 10,
+    "maps": 0,
+    "textures": 3,
+    "ui": 1,
+    "vfx": 1,
+    "audio": 4
+   },
+   "systems": {
+    "reuse": [
+     "dig grid",
+     "index pages"
+    ],
+    "new": [
+     "camp placement"
+    ]
+   },
+   "economy": {
+    "effect": "no coins or gems; camps pay in pages and statue pieces, so the simulated pace is unchanged"
+   },
+   "rewards": [
+    {
+     "id": "statue_piece",
+     "kind": "display",
+     "after": "permanent"
+    }
+   ],
+   "why_return": "They want to know what happened to the crew",
+   "analytics": [
+    "CampFound"
+   ],
+   "tests": [
+    "every position reachable with the pickaxe of that layer",
+    "camp found by two players at once",
+    "rebirth keeps pages"
+   ],
+   "rollback": {
+    "flag": "camps_enabled",
+    "keep": "pages and statue"
+   },
+   "ready": "launch"
+  },
+  {
+   "id": "u3_rock_garden",
+   "name": "Rock Garden",
+   "class": "standard",
+   "horizon": "first month",
+   "week": 3,
+   "work": {
+    "make": 16,
+    "review": 4,
+    "test": 5
+   },
+   "trigger": "A fifth of weekly players own 20 of 32 ores",
+   "objective": "Second use for the collection",
+   "hypothesis": "Players who finished the index visit again",
+   "new_action": "Arrange your own ores as a garden on the surface and let visitors ring them: every ore has a note",
+   "content": [
+    {
+     "id": "garden",
+     "what": "a 6 by 6 patch per player on ground kept free since launch; place any ore you own"
+    },
+    {
+     "id": "notes",
+     "what": "32 ores, 8 notes, 4 sounds: gardens can play a tune when walked through"
+    }
+   ],
+   "assets": {
+    "models": 4,
+    "maps": 0,
+    "ui": 2,
+    "vfx": 1,
+    "audio": 8
+   },
+   "systems": {
+    "reuse": [
+     "index"
+    ],
+    "new": [
+     "placement grid"
+    ]
+   },
+   "economy": {
+    "effect": "none"
+   },
+   "rewards": [
+    {
+     "id": "garden_lamp",
+     "kind": "cosmetic",
+     "after": "permanent, for ten visitors"
+    }
+   ],
+   "why_return": "To finish a tune and show it",
+   "analytics": [
+    "LayerOpened"
+   ],
+   "tests": [
+    "36 sounds at once are limited",
+    "no writing with stones: grid too small for text, checked by review"
+   ],
+   "rollback": {
+    "flag": "garden_enabled",
+    "keep": "layouts"
+   }
+  },
+  {
+   "id": "e1_stuck_drill",
+   "name": "The Stuck Drill",
+   "class": "seasonal",
+   "horizon": "first three months",
+   "week": 6,
+   "work": {
+    "make": 26,
+    "review": 7,
+    "test": 12
+   },
+   "trigger": "Two updates without a hotfix; rehearsal on a full and on a two-player server",
+   "objective": "Make digging something a server does together",
+   "hypothesis": "Players who used to dig alone join a friend's server",
+   "new_action": "Dig a giant machine free together before it overheats, then ride it",
+   "content": [
+    {
+     "id": "round",
+     "what": "Every 12 minutes the giant drill jams in a side cave one step from the lift. Eight gears are packed in rock; blocks per gear scale with players present (6 each, 12 alone). Four minutes on the clock"
+    },
+    {
+     "id": "ride",
+     "what": "Freed in time, it bores a tunnel and everyone in the cave rides through a crystal cavern for 40 seconds. Out of time: it coughs, throws everyone into a foam pit and the round still counts"
+    },
+    {
+     "id": "pick_free",
+     "what": "In the cave all pickaxes break a block in the same time"
+    }
+   ],
+   "assets": {
+    "models": 6,
+    "maps": 1,
+    "textures": 2,
+    "ui": 2,
+    "vfx": 4,
+    "audio": 6
+   },
+   "systems": {
+    "reuse": [
+     "dig grid",
+     "event flag and clock"
+    ],
+    "new": [
+     "shared round"
+    ]
+   },
+   "economy": {
+    "effect": "none: cave blocks hold no ore, and a round takes about 5 of every 12 minutes, so digging goes on in between"
+   },
+   "rewards": [
+    {
+     "id": "gear_lamp",
+     "kind": "cosmetic",
+     "after": "after 2 rounds; again at the next event"
+    },
+    {
+     "id": "drill_scratch",
+     "kind": "cosmetic",
+     "after": "after 5 rounds; again at the next event"
+    },
+    {
+     "id": "drill_horn",
+     "kind": "cosmetic",
+     "after": "after 9 rounds; again at the next event"
+    }
+   ],
+   "why_return": "The ride, and seeing whether this server makes it",
+   "event": {
+    "start": "2027-04-09T15:00:00Z",
+    "end": "2027-04-19T15:00:00Z",
+    "why_window": "Ten days hold two weekends",
+    "core_minutes": 60,
+    "full_minutes": 108,
+    "budget": {
+     "days_played": 4,
+     "minutes_per_day": 45,
+     "share": 0.45
+    },
+    "eligibility": "Everyone from the first pickaxe; strength does not matter in the cave",
+    "round": {
+     "seconds": 240,
+     "players": "1 to full server",
+     "afk": "five blocks broken to count",
+     "restart": "who joins late digs the rest and is paid in full; a round that began before the end is finished and paid"
+    },
+    "late_join": "Five rounds take one hour, possible on the last evening",
+    "unclaimed": "Rewards are granted at the round's end; nothing to claim",
+    "returns": "About every three months, with one new look",
+    "after": "The drill stands repaired at the surface; if a third of players dug five rounds or more, it jams once a day for good",
+    "purchases_after": "Nothing is sold for the event"
+   },
+   "analytics": [
+    "DrillRound"
+   ],
+   "tests": [
+    "one player alone can win",
+    "full server on a cheap phone",
+    "player leaves mid-round",
+    "clock ends mid-round",
+    "flag off during a ride"
+   ],
+   "rollback": {
+    "flag": "drill_enabled",
+    "keep": "looks"
+   }
+  },
+  {
+   "id": "u5_ice_moon",
+   "name": "Ice Moon",
+   "class": "major",
+   "horizon": "first three months",
+   "week": 11,
+   "work": {
+    "make": 60,
+    "review": 14,
+    "test": 16
+   },
+   "trigger": "A tenth of weekly players have rebirthed twice",
+   "objective": "A second planet instead of a third pass over the first",
+   "hypothesis": "Rebirth players stay through a second month",
+   "new_action": "Dig blocks that slide: ice carries you and your ore along the tunnel you cut, so the shape of the tunnel matters",
+   "content": [
+    {
+     "id": "moon",
+     "what": "4 layers, 16 ores, sliding ice, one shortcut per layer for a well-cut slope"
+    }
+   ],
+   "assets": {
+    "models": 24,
+    "maps": 1,
+    "textures": 8,
+    "ui": 1,
+    "vfx": 3,
+    "audio": 8
+   },
+   "systems": {
+    "reuse": [
+     "layers",
+     "index",
+     "lift"
+    ],
+    "new": [
+     "sliding"
+    ]
+   },
+   "economy": {
+    "effect": "NEEDS ECONOMY SPEC: prices, gems and what rebirth means on a second planet belong to roblox-economy-design. Build one layer as a prototype first"
+   },
+   "rewards": [
+    {
+     "id": "moon_index",
+     "kind": "collection",
+     "after": "permanent"
+    }
+   ],
+   "why_return": "A place where digging feels different",
+   "analytics": [
+    "LayerOpened"
+   ],
+   "tests": [
+    "old saves load with a second planet",
+    "a player cannot slide out of the world"
+   ],
+   "rollback": {
+    "flag": "moon_enabled",
+    "keep": "ores found"
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "name": "Gold Rush hour",
+   "kind": "event",
+   "pull": "double ore at a fixed hour",
+   "why_not": "An appointment to receive, not to play; buyers of Rich Ore would feel robbed"
+  },
+  {
+   "name": "Deepest digger race",
+   "kind": "event",
+   "pull": "leaderboard",
+   "why_not": "Won by hours played and by purchases"
+  },
+  {
+   "name": "Cave-ins",
+   "kind": "update",
+   "pull": "danger",
+   "why_not": "Would sell safety sooner or later, and scares the calm players this game has"
+  },
+  {
+   "name": "Layers 9 and 10",
+   "kind": "update",
+   "pull": "more",
+   "why_not": "The same minute again, one price higher. The thin place is layers 7 and 8, not the end"
+  },
+  {
+   "name": "Trading ores",
+   "kind": "update",
+   "pull": "friends",
+   "why_not": "Moves risk and moderation into a small game before it needs them"
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "meta": {
+  "game": "Curtain Call",
+  "version": 1,
+  "date": "2026-12-16",
+  "status": "hypothesis; triggers decide timing",
+  "monetisation_spec": "monetisation.json",
+  "content_horizon": {
+   "source": "arithmetic, see README: 60 titles, 3 offered to each troupe per round",
+   "nine_in_ten_titles_offered_once": "after about 45 rounds of 7 minutes, roughly 5 hours; a seen title is not used up, because the troupe makes the scene"
+  },
+  "capacity": {
+   "source": "assumption until two updates are measured",
+   "per_week": {
+    "make": 24,
+    "review": 6,
+    "test": 8
+   }
+  },
+  "launch_date": "2027-04-02"
+ },
+ "instrumentation": {
+  "onboarding": [
+   {
+    "name": "onboarding",
+    "when": "1 joined, 2 placed a prop, 3 chose a pose, 4 stood on stage, 5 threw a flower, 6 second round started",
+    "question": "Where do shy players stop?"
+   }
+  ],
+  "funnel": [
+   {
+    "name": "store_purchase",
+    "when": "1 store opened, 2 offer viewed, 3 prompt opened, 4 granted",
+    "fields": [
+     "sku",
+     "placement"
+    ],
+    "question": "Where does interest stop?"
+   }
+  ],
+  "custom": [
+   {
+    "name": "SceneEnd",
+    "when": "a scene ends; value = flowers per audience member",
+    "fields": [
+     "title",
+     "troupe_size",
+     "paid_look"
+    ],
+    "question": "Which titles make good scenes, and do paid looks change applause?"
+   },
+   {
+    "name": "TroupeStay",
+    "when": "a round ends; value = rounds this troupe has played together",
+    "fields": [
+     "size",
+     "friends"
+    ],
+    "question": "Do strangers become a troupe?"
+   }
+  ]
+ },
+ "updates": [
+  {
+   "id": "u1_stage_fright",
+   "name": "Stage Fright",
+   "class": "maintenance",
+   "horizon": "first week",
+   "week": 1,
+   "work": {
+    "make": 6,
+    "review": 1,
+    "test": 4
+   },
+   "trigger": "Three days of logs",
+   "objective": "Help shy players onto the stage",
+   "hypothesis": "More newcomers finish a first scene",
+   "content": [
+    {
+     "id": "fixes",
+     "what": "top bugs; backstage jobs (lights, sounds) for those who do not want to act"
+    }
+   ],
+   "systems": {
+    "reuse": [
+     "cues"
+    ]
+   },
+   "economy": {
+    "effect": "none"
+   },
+   "why_return": "A part for everyone",
+   "analytics": [
+    "onboarding"
+   ],
+   "tests": [
+    "a troupe of two still works"
+   ],
+   "rollback": {
+    "flag": "jobs_enabled",
+    "keep": "everything"
+   }
+  },
+  {
+   "id": "u2_trapdoor",
+   "name": "The Trapdoor",
+   "class": "standard",
+   "horizon": "first month",
+   "week": 2,
+   "work": {
+    "make": 12,
+    "review": 3,
+    "test": 5
+   },
+   "trigger": "Finished before launch; on when regular troupes pass 15 rounds",
+   "objective": "A new way to surprise the audience",
+   "hypothesis": "Troupes who had settled into one kind of scene try another",
+   "new_action": "Make things appear and vanish in front of the audience, at a moment you choose",
+   "content": [
+    {
+     "id": "trapdoor",
+     "what": "one trapdoor per stage with a cue: rise, drop, smoke"
+    },
+    {
+     "id": "titles",
+     "what": "12 titles that ask for a surprise"
+    }
+   ],
+   "assets": {
+    "models": 2,
+    "maps": 0,
+    "ui": 1,
+    "vfx": 2,
+    "audio": 3
+   },
+   "systems": {
+    "reuse": [
+     "cues"
+    ],
+    "new": [
+     "trapdoor"
+    ]
+   },
+   "economy": {
+    "effect": "none"
+   },
+   "rewards": [],
+   "why_return": "Old titles can be played again in a new way",
+   "analytics": [
+    "SceneEnd"
+   ],
+   "tests": [
+    "nobody stuck below",
+    "prop and player at once"
+   ],
+   "rollback": {
+    "flag": "trapdoor_enabled",
+    "keep": "posters"
+   },
+   "ready": "launch"
+  },
+  {
+   "id": "e1_one_long_night",
+   "name": "One Long Night",
+   "class": "seasonal",
+   "horizon": "first three months",
+   "week": 6,
+   "work": {
+    "make": 20,
+    "review": 6,
+    "test": 10
+   },
+   "trigger": "Half of the rounds have a troupe that played together before",
+   "objective": "Turn rival troupes into one company",
+   "hypothesis": "Players stay for the next act, and come back for the next play",
+   "new_action": "Play one act of a single story: what the troupe before you left on stage is where you begin",
+   "content": [
+    {
+     "id": "play",
+     "what": "Once every half hour all troupes play acts 1, 2 and 3 of one title. The last picture of each act stays on stage for the next troupe"
+    },
+    {
+     "id": "stories",
+     "what": "8 three-act titles, such as The Cake That Ran Away"
+    },
+    {
+     "id": "bow",
+     "what": "Everyone bows together; one long poster shows all three acts, with every name"
+    }
+   ],
+   "assets": {
+    "models": 6,
+    "maps": 0,
+    "ui": 2,
+    "vfx": 2,
+    "audio": 4
+   },
+   "systems": {
+    "reuse": [
+     "round clock",
+     "posters",
+     "event flag"
+    ],
+    "new": [
+     "stage hand-over"
+    ]
+   },
+   "economy": {
+    "effect": "none"
+   },
+   "rewards": [
+    {
+     "id": "long_poster",
+     "kind": "memory",
+     "after": "made in every later long night"
+    },
+    {
+     "id": "company_pin",
+     "kind": "cosmetic",
+     "after": "after three plays; again next time"
+    }
+   ],
+   "why_return": "A shared poster that exists nowhere else",
+   "event": {
+    "start": "2027-05-07T15:00:00Z",
+    "end": "2027-05-16T21:00:00Z",
+    "why_window": "Two weekends; friends need a day on which all are free",
+    "core_minutes": 36,
+    "budget": {
+     "days_played": 3,
+     "minutes_per_day": 40,
+     "share": 0.5
+    },
+    "eligibility": "Everyone; newcomers join an act with at least one experienced player",
+    "late_join": "Three plays take 36 minutes, possible on the last afternoon",
+    "unclaimed": "Posters and pin are given at the bow",
+    "returns": "Every two to three months with new stories",
+    "after": "If half of the players stay for a second play, it stays as a Saturday habit",
+    "purchases_after": "Nothing is sold for the event"
+   },
+   "analytics": [
+    "TroupeStay",
+    "SceneEnd"
+   ],
+   "tests": [
+    "only two troupes present: acts 1 and 3",
+    "a troupe leaves before its act",
+    "clock ends during act 2: the play finishes"
+   ],
+   "rollback": {
+    "flag": "long_night_enabled",
+    "keep": "posters and pin"
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "name": "Fashion week",
+   "kind": "event",
+   "pull": "costume contest",
+   "why_not": "That game exists and is excellent; ours is about scenes"
+  },
+  {
+   "name": "Golden ticket hunt",
+   "kind": "event",
+   "pull": "tickets hidden in the theatre",
+   "why_not": "Pulls players off the stage"
+  },
+  {
+   "name": "Judges' panel",
+   "kind": "update",
+   "pull": "scores and ranks",
+   "why_not": "Turns play into tests, and shy players stop"
+  },
+  {
+   "name": "Puppet stage",
+   "kind": "update",
+   "pull": "act with your hands",
+   "why_not": "Promising; needs new rigs and controls on phones. Try one puppet backstage first"
+  }
+ ]
+}

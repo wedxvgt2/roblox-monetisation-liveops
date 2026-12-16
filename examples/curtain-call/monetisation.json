@@ -1,0 +1,403 @@
+{
+ "meta": {
+  "game": "Curtain Call",
+  "version": 1,
+  "date": "2026-12-16",
+  "status": "proposed; nothing tested",
+  "concept": "Twelve players share a small theatre. Troupes of three or four draw a title such as The Haunted Bakery, have three minutes to dress a stage from a shared prop trolley and choose poses and sound cues, then the curtain opens for a 40-second scene. The audience throws flowers. Every scene becomes a poster on the troupe's wall. Nothing is earned per second and nothing is unlocked by payment.",
+  "audience": "9-15, friends in twos and threes, phone and tablet",
+  "policy_checked": "2026-12-16",
+  "prices_checked": "2026-12-16",
+  "launch_limit": 7,
+  "review": "Fan: would buy the curtain first, and wanted the audience to see their name on it, so the owner's name is sewn on the hem. Free friend: feared a costume pack would win every vote, so costumes are lent to the whole troupe and flowers decide nothing but applause. Parent: three things cost under 50 and two can be bought again, with the limit on the card. Maintainer: cut props and scene backgrounds as products, because each needs to fit every title. Dull part removed: a VIP seat.",
+  "access_plan": "A quiet release for players of 16 and over, then Roblox's evaluation for younger accounts; prices and pacing are judged only once the intended ages play. The owner handles verification, rating and fee"
+ },
+ "entitlements": {
+  "curtains": {
+   "gives": "three openings for the owner's troupe: storm velvet, paper theatre, sunken stage; same length as the free red curtain; the owner's name is on the hem",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "trunk": {
+   "gives": "twelve costumes that anyone in the owner's troupe may wear while the owner is in it; saved outfits stay with the owner",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "live"
+  },
+  "frames": {
+   "gives": "six frames for posters on the troupe wall: ticket stub, gold leaf, comic page, stage lights, ivy, crayon",
+   "lifetime": "permanent",
+   "power": "none",
+   "storage": "saved"
+  },
+  "encore": {
+   "gives": "the troupe with the most flowers plays its scene again under a silly rule: backwards, tiny, slow motion or opera; the buyer chooses the rule",
+   "lifetime": "consumable",
+   "power": "none",
+   "storage": "saved"
+  },
+  "cat_costume": {
+   "gives": "the theatre cat wears a costume the buyer chooses for the next three shows, with the buyer's name on its collar",
+   "lifetime": "timed",
+   "power": "none",
+   "storage": "saved",
+   "stacks": "waits its turn; one cat, one costume"
+  },
+  "private_server": {
+   "gives": "a private theatre",
+   "lifetime": "subscription",
+   "power": "none",
+   "storage": "live"
+  }
+ },
+ "products": [
+  {
+   "key": "curtains",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Grand Curtains",
+   "description": "Three new ways for your troupe's curtain to open: storm, paper and sunken. Looks only.",
+   "buyer": "A player who already has a regular troupe",
+   "fits": "The opening curtain is the moment everyone goes quiet",
+   "lasts": "Works for every title ever added",
+   "price": {
+    "robux": 129,
+    "why": "The loudest second of every round, seen by the whole theatre; under a full outfit pack",
+    "refs": [
+     "Dress To Impress runway effects 29-129",
+     "Dress To Impress outfit passes 129-799"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "curtains"
+    }
+   ],
+   "placements": [
+    "store",
+    "curtain rope, beside the free red and blue ones"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "curtains"
+   },
+   "tests": [
+    "same length as the free curtain",
+    "chosen by the owner, seen by all",
+    "off-stage troupes see the count-in"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with one Encore",
+   "preview": "the rope opens the curtain on an empty stage"
+  },
+  {
+   "key": "trunk",
+   "id": null,
+   "kind": "pass",
+   "repeat": "once",
+   "name": "Travelling Trunk",
+   "description": "Twelve costumes for you and your whole troupe, as long as you play together.",
+   "buyer": "The friend who always organises the group",
+   "fits": "Costumes make a scene, not a person, so they are shared",
+   "lasts": "New titles reuse them; the free rack covers every title too",
+   "price": {
+    "robux": 199,
+    "why": "The main purchase: one buyer, up to four wearers, every show",
+    "refs": [
+     "Dress To Impress outfit passes 129-799",
+     "99 Nights in the Forest Decorator 199"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "trunk"
+    }
+   ],
+   "placements": [
+    "store",
+    "costume rail, behind the free rack"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "trunk"
+   },
+   "tests": [
+    "free rack fits every title",
+    "costumes return when the owner leaves, after the scene",
+    "no costume hides a face or a prop"
+   ]
+  },
+  {
+   "key": "frames",
+   "id": null,
+   "kind": "product",
+   "repeat": "once",
+   "name": "Poster Frames",
+   "description": "Six frames for the posters on your troupe wall. Looks only.",
+   "buyer": "Someone who just made a scene worth keeping",
+   "fits": "Every poster is a scene you played",
+   "lasts": "Grows with every show",
+   "price": {
+    "robux": 49,
+    "why": "First purchase, useful after one good scene",
+    "refs": [
+     "Snipe For Animals New Player Deal 49",
+     "Dress To Impress runway effects 29-129"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "frames"
+    }
+   ],
+   "placements": [
+    "store",
+    "troupe wall, on a poster"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "frames"
+   },
+   "tests": [
+    "poster text comes only from our title list",
+    "frame readable at phone size"
+   ],
+   "owned_rule": "Shows Equip once saved; a second receipt is credited with one Encore"
+  },
+  {
+   "key": "encore",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Encore!",
+   "description": "The favourite scene plays again with a silly rule you choose. For the whole theatre.",
+   "buyer": "Someone who wants to see that again",
+   "fits": "Only a theatre has encores",
+   "lasts": "As good as the scenes are",
+   "price": {
+    "robux": 45,
+    "why": "A laugh for twelve people; about a revive elsewhere",
+    "refs": [
+     "99 Nights in the Forest friend revive 120",
+     "Animal Hospital revive 45"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "encore",
+     "qty": 1
+    }
+   ],
+   "placements": [
+    "store",
+    "flower basket after the last scene"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "encore"
+   },
+   "tests": [
+    "once every three rounds per server; the button says when",
+    "kept if the server closes first",
+    "the troupe can decline and the buyer keeps it"
+   ],
+   "gate": "a round has ended and no encore in the last three rounds"
+  },
+  {
+   "key": "cat_costume",
+   "id": null,
+   "kind": "product",
+   "repeat": "repeatable",
+   "name": "Dress the Cat",
+   "description": "Choose what the theatre cat wears for the next three shows. Your name goes on its collar.",
+   "buyer": "Anyone who loves the cat",
+   "fits": "The cat walks through every scene, uninvited",
+   "lasts": "The cat never leaves",
+   "price": {
+    "robux": 25,
+    "why": "Small, silly and seen by everyone",
+    "refs": [
+     "Scary Shawarma Kiosk items 19-59",
+     "Steal An Egg Blue Trail 25"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "cat_costume",
+     "qty": 1
+    }
+   ],
+   "placements": [
+    "store",
+    "the cat's basket"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "cat_costume"
+   },
+   "tests": [
+    "display name filtered and can be switched off",
+    "queue shown before buying"
+   ]
+  },
+  {
+   "key": "private_server",
+   "id": null,
+   "kind": "private_server",
+   "repeat": "monthly",
+   "name": "Private Theatre",
+   "description": "A private theatre for you and your friends.",
+   "buyer": "Friend groups and classes",
+   "fits": "Rehearsing needs a quiet room",
+   "lasts": "Always useful",
+   "price": {
+    "robux": 0,
+    "why": "Groups bring players; schools and clubs need it",
+    "refs": [
+     "Scary Shawarma Kiosk VIP server pass 699"
+    ]
+   },
+   "grants": [
+    {
+     "entitlement": "private_server"
+    }
+   ],
+   "placements": [
+    "Roblox game page"
+   ],
+   "trigger": "tap",
+   "available": {
+    "from": "launch"
+   },
+   "analytics": {
+    "sku": "private_server"
+   },
+   "tests": [
+    "works with two players"
+   ]
+  }
+ ],
+ "store": {
+  "entry": "The box office: one HUD button and one window in the foyer",
+  "sections": [
+   {
+    "name": "Your troupe",
+    "products": [
+     "trunk",
+     "curtains",
+     "frames"
+    ]
+   },
+   {
+    "name": "For everyone",
+    "products": [
+     "encore",
+     "cat_costume",
+     "private_server"
+    ]
+   }
+  ],
+  "brief": {
+   "first_view": {
+    "newcomer": [
+     "frames",
+     "cat_costume"
+    ],
+    "regular": [
+     "curtains",
+     "trunk"
+    ],
+    "finisher": [
+     "curtains",
+     "encore"
+    ]
+   },
+   "featured": "Grand Curtains, opening on the player's own last scene",
+   "pictures": {
+    "curtains": "half open, light spilling out",
+    "trunk": "four avatars sharing one open trunk",
+    "encore": "the same scene, tiny",
+    "cat_costume": "the cat, unimpressed, in a ruff"
+   },
+   "quiet": "No shop and no offers while a troupe is building or on stage",
+   "owned_all": "Your troupe turns into the dressing room"
+  }
+ },
+ "alternatives": [
+  {
+   "thesis": "Win the applause",
+   "offers": [
+    "bonus flowers",
+    "better props",
+    "longer building time",
+    "spotlight on us"
+   ],
+   "why_not": "Buys the judgement of others. The first bought win ends honest applause"
+  },
+  {
+   "thesis": "Famous actor",
+   "offers": [
+    "VIP dressing room",
+    "star badge",
+    "autograph",
+    "red carpet"
+   ],
+   "why_not": "Status for one in a game about a group; generic in every theatre, club or school game"
+  },
+  {
+   "thesis": "The troupe shares",
+   "offers": [
+    "trunk",
+    "curtains",
+    "frames",
+    "encore",
+    "cat"
+   ],
+   "chosen": true,
+   "why": "Each purchase is given to or watched by others"
+  }
+ ],
+ "rejected": [
+  {
+   "offer": "Coins, 2x coins, levels",
+   "why": "There is nothing to buy with them. An economy would be built only to be sold"
+  },
+  {
+   "offer": "Prop packs and backgrounds",
+   "why": "Change what a troupe can express under a vote; new props go to everyone's trolley"
+  },
+  {
+   "offer": "Type your own title",
+   "why": "Free text from children on a stage; titles come from our reviewed list"
+  },
+  {
+   "offer": "Skip the queue",
+   "why": "The audience is half of the game"
+  },
+  {
+   "offer": "Season pass, subscription",
+   "why": "No monthly content proven yet"
+  }
+ ],
+ "shared_tests": [
+  "receipt replay, two servers, crash after save",
+  "no offer during building or a scene",
+  "flower count of troupes with and without paid looks, compared weekly"
+ ]
+}

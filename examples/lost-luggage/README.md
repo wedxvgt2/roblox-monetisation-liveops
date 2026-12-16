@@ -1,6 +1,6 @@
 # Lost Luggage: when collection-game products are wrong
 
-**Status, 2026-12-15:** proposed example, nothing tested.
+**Status, 2026-12-16:** proposed example, nothing tested.
 
 Night shift at an airport counter for one to four players. Something is slightly wrong with a few suitcases and travellers; stamp Return or Quarantine. Related live games: Scary Shawarma Kiosk and Animal Hospital (spot the odd visitor). Twist here: luggage and its owner must match, so players compare two things and talk.
 

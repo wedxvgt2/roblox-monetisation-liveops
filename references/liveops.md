@@ -13,9 +13,11 @@ Find the reason the game already gives, then strengthen it. Ask what a player wo
 | I want to beat that | skill, runs | unwinnable without paying |
 | Shared moment | events | one hour only, miss it and lose it |
 
-Daily rewards, streaks, quests, rebirths, season passes, rotating shops and notifications are tools for particular gaps, not requirements. Before adding one, finish the sentence "players who like X currently stop because Y, and this fixes Y". If you use a daily reward, let it count days played, not days in a row. A returning player should find a short "what's new", their things intact, and a goal they can reach today.
+If people are leaving, find the cause in `diagnosis.md` first; each has its own answer, and rewards are rarely it. Daily rewards, streaks, quests, rebirths, season passes, rotating shops and notifications are tools for particular gaps, not requirements. Before adding one, finish the sentence "players who like X currently stop because Y, and this fixes Y". If you use a daily reward, let it count days played, not days in a row. A returning player should find a short "what's new", their things intact, and a goal they can reach today.
 
-## Pattern library
+## Update patterns
+
+Invent candidates with `invent.md` (sections 5 and 6), then use this table to check what each costs.
 
 | Pattern | Player gets | Suits | Assets and systems | Economy | Reuse | Lasts | Main risk |
 |---|---|---|---|---|---|---|---|
@@ -46,9 +48,22 @@ Class follows from what must be built, and the checker compares the two:
 
 Do not attach development time without the team's own record. After each update, note planned against actual and use that.
 
+**What generation does not cover.** Count every row for each update; the checker reads `work` in these kinds of hours.
+
+| Kind | Includes |
+|---|---|
+| make | models, textures, rigs and attachments, sound, icons, code, data rows |
+| review | looking at every asset in the game's light and size, rejecting, style match |
+| integrate | pivots, collisions, streaming, names, config, flags |
+| balance | `econsim` and `offers` runs, odds with the new items in the pool |
+| test | cheap phone, full server, purchase and save paths, old saves, what worked last week |
+| release | copy, thumbnail, event page, staged switch-on, two days of watching |
+
 **Cheap to repeat, by design:** data-driven items and goals · one event shell (flag, window, balance, shop, conversion) re-themed each time · visible locked gates planned at launch so a new stage needs no map rework · naming rules so generated assets drop in. With AI-assisted production, models are rarely the bottleneck; review, phone performance, balance and testing are. Plan those first ("Cadence and capacity" below).
 
 ## Launch and roadmap
+
+**Games that do not run out** (rounds, sport, social, creative): there is no day on which content ends, so leave `horizon_day` out and write in `content_horizon` what goes stale first: the maps seen, the situations understood, the people known. Estimate it: with `N` maps drawn evenly, `n` rounds show about `N·(1-(1-1/N)^n)` of them. Then watch choices, not completion: when regulars do the same thing in every round, add a new decision.
 
 **Enough for launch:** the loop is fun on the tenth repeat; a typical player's content outlasts your realistic time to the first content update; saves and purchases are tested; the first funnel is logged. Compare the horizon from the economy specialist (typical, efficient, and pass owner) with your update date. If buyers run out first, reduce what passes skip or add content before launch.
 
@@ -94,6 +109,19 @@ Put step 3 in `meta.capacity` and `week` plus `work` on each update. `check` the
 
 ## Events
 
+Choose between real candidates (`invent.md`, section 6). What suits what:
+
+| Pattern | Suits | Poor fit | Watch |
+|---|---|---|---|
+| Server goal in co-op | shared spaces, collecting, building | duels, very small servers | scale to players present; nobody carried, nobody blocked |
+| Hunt or collection | exploration, collection | one small room | guides in an hour: let the route vary |
+| Seasonal place | fishing, exploring, role-play | round games with one lobby | newcomers need a way in; leave something behind |
+| New rule for the verb | rounds, horror, skill, sports | story games | test odd combinations; give it an off switch |
+| Community milestone | games with steady visitors | tiny or new games | set the target from last month's data; reveal steps on the way |
+| Special way to get one thing | collection, pets, cars | games without chase | earned through play, returns later |
+| Themed steps | any game with upgrades | short games | parallel to normal progress, never above it |
+| World changed for a week | hubs, social, sandbox | competitive maps | phones; normal world still reachable |
+
 Decide in this order: what do players do together that is different → who can join and how late → what is kept → how it ends. Then theme it.
 
 Required answers (the spec fields):
@@ -108,6 +136,8 @@ Required answers (the spec fields):
 - **Currency:** skip it if finishing rounds can pay directly. Otherwise: earned only, separate, not sold, with fixed-price rewards. If it must be sold, set a refund or conversion rule in advance and show it.
 - **Unclaimed rewards:** grace period, or grant automatically.
 - **Leftovers:** convert once, at a capped rate, at next join whenever that is.
+- **Shop arithmetic:** write `per_minute` and the cost of each reward; `check` compares them with the time budget.
+- **Clocks:** one server time. Windows read it, not the device; a round that started in time finishes and pays (`implementation.md`).
 - **Return:** say now whether rewards come back. "Never again" is a promise you must keep and rarely helps players.
 - **Purchases:** stay owned and usable; what leaves the shop and when is written on the card.
 - **After:** what remains in the world, and that the economy is unchanged.
@@ -133,4 +163,4 @@ Price the next stage from simulated income, not from a habitual multiple of the 
 
 ## After each update
 
-Compare the week before, the update week and the week after, same weekdays. Look at returning players and play days, not the peak. Record: what was expected, what happened, what else happened that week (holiday, ads, another game's event), keep or change. Three updates with no effect on the week after mean the problem is not a lack of content.
+Compare the week before, the update week and the week after, same weekdays. Look at returning players and play days, not the peak. Record: what was expected, what happened, what else happened that week (holiday, ads, another game's event), keep or change. "Players rose after the event" is not "because of the event": check traffic source and season, and whether last month's regulars came more. Three updates with no effect on the week after mean the problem is not a lack of content.
