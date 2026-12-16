@@ -27,7 +27,7 @@ The scripts need Python 3.10+ and no packages.
 
 ## Works without its companions
 
-The skill mentions `roblox-game-design` and `roblox-economy-design`. They are separate and not included. Everything works without them except `liveops.py offers`, which needs the economy skill's simulator. The Claw For Plushies example also reads its economy from that skill: without it, `check` still runs but says which checks it had to skip. The example's simulator output is included in `offers.txt`.
+The skill mentions `roblox-game-design` and `roblox-economy-design`. They are separate and not included: install [roblox-economy-design](https://github.com/wedxvgt2/roblox-economy-design) and [roblox-game-design](https://github.com/wedxvgt2/roblox-game-design) beside this one if you want them. Everything works without them except `liveops.py offers`, which needs the economy skill's simulator. The Claw For Plushies example also reads its economy from that skill: without it, `check` still runs but says which checks it had to skip. The example's simulator output is included in `offers.txt`.
 
 ## Good to know
 
